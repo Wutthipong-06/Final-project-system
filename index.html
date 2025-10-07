@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>โครงงาน IT — ระบบจัดการโครงงาน</title>
+  <link rel="icon" href="./imgs/kmutnb_index_Logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://kit.fontawesome.com/ca7b0a986d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- ===== Left Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="app-icon"><img src="./imgs/logo-it.jpg" alt="" width="60" height="60" style="border-radius: 50%;"></div>
+        <div class="app-meta">
+          <div class="app-name">ระบบจัดการโครงงาน</div>
+          <div class="app-ver">ภาควิชาเทคโนโลยีสารสนเทศ</div>
+          <div class="app-ver">เวอร์ชัน 1.0</div>
+        </div>
+      </div>
+      <!--  -->
+      <nav class="side-nav">
+        <a class="side-link" href="#"><span><i class="fa-solid fa-house"></i></span>กรุณาเข้าสู่ระบบ</a>
+      </nav>
+
+      <!-- Contact to admin -->
+      <div class="contact-container">
+        <img src="./imgs/maintain.png" alt="" width="80">
+        <h6>กรณีที่พบปัญหาการใช้งาน</h6>
+        <div class="contact">
+          <p>ติดต่อได้ที่ 02-555-2000</p>
+          <p>กลุ่มงานทะเบียนฯ ต่อ 1628-1635</p>
+          <p>บัณฑิตวิทยาลัย ต่อ 2406, 2413 - 2415</p>
+        </div>
+      </div>      
+    </aside>
+
+    <!-- ===== Content Area ===== -->
+    <div class="main-content">
+      <nav class="top-bar">
+        <div class="logo">
+          <img src="./imgs/kmutnb_index_Logo.png" alt="" width="40" height="40" style="border-radius: 50%;">
+          <div class="text">
+            <p>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
+            <p>KING MONGKUT'S UNIVERSITY OF TECHNOLOGY NORTH BANGKOK</p>
+          </div>
+        </div>
+        <div class="button-container ms-auto">
+          <a href="project-management.html"><button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">เข้าสู่ระบบ</button></a>
+        </div>
+      </nav>
+
+
+      <!-- ===== Body Section ===== -->
+    <section class="body-section">
+      <!-- ===== Login Section ===== -->
+      <div class="login-container">
+        <div class="login-card">
+          <!-- Teal Header -->
+          <div class="login-header">
+            <i class="fa-solid fa-arrow-right me-2"></i>
+            <span>กรุณาป้อน ICIT Account และรหัสผ่าน</span>
+          </div>
+          
+          <!-- Login Form -->
+          <div class="login-body">
+            <form class="login-form" autocomplete="on">
+              <div class="form-group">
+                <label for="account" class="form-label">ICIT Account</label>
+                <input type="text" id="account" class="form-control" placeholder="บัญชีผู้ใช้" />
+              </div>
+              
+              <div class="form-group">
+                <label for="password" class="form-label">รหัสผ่าน</label>
+                <div class="password-input-group">
+                  <input type="password" id="password" class="form-control" placeholder="รหัสผ่าน" />
+                  <button class="password-toggle" type="button" id="togglePassword">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              
+              <button type="submit" class="login-btn">เข้าสู่ระบบ</button>
+            </form>
+            
+            <!-- Links Section -->
+            <div class="login-links">
+              <ul>
+                <li class="blue-link">
+                  <span class="bullet blue"></span>
+                  <a href="#">เปิดบัญชี ICIT ACCOUNT</a>
+                </li>
+                <li class="green-link">
+                  <span class="bullet green"></span>
+                  <a href="#">ลืมรหัสผ่าน ICIT ACCOUNT</a>
+                </li>
+                <li class="blue-link">
+                  <span class="bullet blue"></span>
+                  <a href="#">คู่มือการลงทะเบียนเรียน</a>
+                </li>
+                <li class="green-link">
+                  <span class="bullet green"></span>
+                  <a href="#">ประเมินความพึงพอใจการใช้งาน ระบบ</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+  <script src="/js/script.js" defer></script>
+  <script>
+    // Password toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const togglePassword = document.getElementById('togglePassword');
+      const passwordInput = document.getElementById('password');
+      
+      if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function() {
+          const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput.setAttribute('type', type);
+          
+          // Toggle eye icon
+          const icon = this.querySelector('i');
+          if (type === 'text') {
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+          } else {
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+          }
+        });
+      }
+    });
+  </script>
+  </body>
+  </html>
