@@ -325,6 +325,9 @@
                                     <span class="badge badge-progress">ยื่นสอบโครงงาน</span>
                                     <span class="badge badge-submitted">ส่งแล้ว</span>
                                 </div>
+                                <button class="btn btn-outline-primary btn-sm" onclick="viewProjectDetails(1)" title="ดูรายละเอียด" style="border-color: #2563eb; color: #2563eb;">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
                             </div>
                             <div class="report-content">
                                 <h5 class="report-title">รายงานความก้าวหน้า โครงงาน AI Warehouse</h5>
@@ -355,6 +358,9 @@
                                     <span class="badge badge-progress">ยื่นสอบโปรเจกต์</span>
                                     <span class="badge badge-pending">รอส่ง</span>
                                 </div>
+                                <button class="btn btn-outline-primary btn-sm" onclick="viewProjectDetails(2)" title="ดูรายละเอียด" style="border-color: #2563eb; color: #2563eb;">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
                             </div>
                             <div class="report-content">
                                 <h5 class="report-title">รายงานความก้าวหน้า โครงงาน AI Warehouse</h5>
@@ -520,6 +526,154 @@
         </div>
     </div>
 
+    <!-- ===== Project Details Modal ===== -->
+    <div class="modal fade" id="projectDetailsModal" tabindex="-1" aria-labelledby="projectDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 20px; border: none; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                <div class="modal-header" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white; border-radius: 20px 20px 0 0; padding: 25px 30px;">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3" style="background: rgba(255,255,255,0.15); border-radius: 12px; padding: 12px;">
+                            <i class="fa-solid fa-eye fa-lg"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-1" id="projectDetailsModalLabel">รายละเอียดการสอบโครงงาน</h5>
+                            <small style="opacity: 0.9;">ข้อมูลการสอบหัวข้อโครงงาน</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 30px;">
+                    <!-- Project Title Section -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white; border-radius: 8px; padding: 8px 12px;">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <h6 class="mb-0 fw-bold">ยื่นสอบหัวข้อ</h6>
+                        </div>
+                        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary mb-2">หัวข้อ</h5>
+                                <p class="card-text" id="projectTitle">ระบบจัดการคลังสินค้าอัจฉริยะด้วย IoT และ AI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Committee Section -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border-radius: 8px; padding: 8px 12px;">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <h6 class="mb-0 fw-bold">คณะกรรมการ</h6>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-success mb-2">
+                                            <i class="fa-solid fa-crown me-2"></i>ประธาน
+                                        </h6>
+                                        <p class="card-text" id="committeeChair">รศ.ดร.อนิราช มิ่งขวัญ</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-info mb-2">
+                                            <i class="fa-solid fa-user me-2"></i>กรรมการ
+                                        </h6>
+                                        <p class="card-text" id="committeeMember1">อ.ดร.วัชรชัย คงศิริวัฒนา</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-info mb-2">
+                                            <i class="fa-solid fa-user me-2"></i>กรรมการ
+                                        </h6>
+                                        <p class="card-text" id="committeeMember2">ผศ.ดร.สมศรี ข้อมูล</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-info mb-2">
+                                            <i class="fa-solid fa-user me-2"></i>กรรมการ
+                                        </h6>
+                                        <p class="card-text" id="committeeMember3">ดร.สมพร การศึกษา</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Result Section -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; border-radius: 8px; padding: 8px 12px;">
+                                <i class="fa-solid fa-check-circle"></i>
+                            </div>
+                            <h6 class="mb-0 fw-bold">สถานะผลสอบหัวข้อ</h6>
+                        </div>
+                        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="card-title text-success mb-1">
+                                            <i class="fa-solid fa-check-circle me-2"></i>ผ่าน
+                                        </h6>
+                                        <p class="card-text text-muted mb-0">หัวข้อโครงงานได้รับการอนุมัติจากคณะกรรมการ</p>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-success fs-6 px-3 py-2">อนุมัติแล้ว</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revision Document Section -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; border-radius: 8px; padding: 8px 12px;">
+                                <i class="fa-solid fa-file-edit"></i>
+                            </div>
+                            <h6 class="mb-0 fw-bold">แบบแก้ไขเสนอหัวข้อ</h6>
+                        </div>
+                        <div class="card border-0 shadow-sm" style="border-radius: 12px;">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="card-title text-primary mb-1">
+                                            <i class="fa-solid fa-file-pdf me-2"></i>เอกสารการแก้ไข
+                                        </h6>
+                                        <p class="card-text text-muted mb-0">เอกสารเสนอหัวข้อโครงงานฉบับแก้ไข</p>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="downloadRevisionDocument()" style="background: #2563eb; border: none;">
+                                        <i class="fa-solid fa-download me-2"></i>คลิก
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="background: #f8f9fa; border-radius: 0 0 20px 20px; padding: 20px 30px;">
+                    <button type="button" class="btn btn-light btn-lg px-4" data-bs-dismiss="modal" style="border-radius: 12px; font-weight: 600;">
+                        <i class="fa-solid fa-times me-2"></i>ปิด
+                    </button>
+                    <button type="button" class="btn btn-primary btn-lg px-4" onclick="downloadAllDocuments()" style="background: #2563eb; border: none; border-radius: 12px; font-weight: 600;">
+                        <i class="fa-solid fa-download me-2"></i>ดาวน์โหลดเอกสารทั้งหมด
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="../js/script.js" defer></script>
     <script>
         // ===== Report Management System =====
@@ -699,6 +853,148 @@
             alert(`ดาวน์โหลดรายงาน ID: ${id}`);
         }
 
+        function viewProjectDetails(projectId) {
+            console.log('Opening project details for ID:', projectId);
+            
+            // Mock data for different projects
+            const projectData = {
+                1: {
+                    title: 'ระบบจัดการคลังสินค้าอัจฉริยะด้วย IoT และ AI',
+                    chair: 'รศ.ดร.อนิราช มิ่งขวัญ',
+                    member1: 'อ.ดร.วัชรชัย คงศิริวัฒนา',
+                    member2: 'ผศ.ดร.สมศรี ข้อมูล',
+                    member3: 'ดร.สมพร การศึกษา'
+                },
+                2: {
+                    title: 'ระบบวิเคราะห์ข้อมูลการจัดการร้านค้าสหกิจศึกษา',
+                    chair: 'อ.ดร.วัชรชัย คงศิริวัฒนา',
+                    member1: 'รศ.ดร.อนิราช มิ่งขวัญ',
+                    member2: 'ดร.สมพร การศึกษา',
+                    member3: 'ผศ.ดร.สมศรี ข้อมูล'
+                }
+            };
+
+            const data = projectData[projectId] || projectData[1];
+            
+            // Update modal content
+            const projectTitleEl = document.getElementById('projectTitle');
+            const committeeChairEl = document.getElementById('committeeChair');
+            const committeeMember1El = document.getElementById('committeeMember1');
+            const committeeMember2El = document.getElementById('committeeMember2');
+            const committeeMember3El = document.getElementById('committeeMember3');
+
+            if (projectTitleEl) projectTitleEl.textContent = data.title;
+            if (committeeChairEl) committeeChairEl.textContent = data.chair;
+            if (committeeMember1El) committeeMember1El.textContent = data.member1;
+            if (committeeMember2El) committeeMember2El.textContent = data.member2;
+            if (committeeMember3El) committeeMember3El.textContent = data.member3;
+
+            // Show modal using multiple methods to ensure it works
+            const modalElement = document.getElementById('projectDetailsModal');
+            
+            if (modalElement) {
+                // Method 1: Try Bootstrap Modal
+                try {
+                    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                        const modal = new bootstrap.Modal(modalElement);
+                        modal.show();
+                        console.log('Modal opened using Bootstrap');
+                    } else {
+                        throw new Error('Bootstrap not available');
+                    }
+                } catch (error) {
+                    console.log('Bootstrap method failed, trying jQuery method');
+                    // Method 2: Try jQuery Modal
+                    try {
+                        if (typeof $ !== 'undefined') {
+                            $(modalElement).modal('show');
+                            console.log('Modal opened using jQuery');
+                        } else {
+                            throw new Error('jQuery not available');
+                        }
+                    } catch (error) {
+                        console.log('jQuery method failed, using manual method');
+                        // Method 3: Manual show
+                        modalElement.style.display = 'block';
+                        modalElement.classList.add('show');
+                        document.body.classList.add('modal-open');
+                        
+                        // Add backdrop
+                        let backdrop = document.querySelector('.modal-backdrop');
+                        if (!backdrop) {
+                            backdrop = document.createElement('div');
+                            backdrop.className = 'modal-backdrop fade show';
+                            backdrop.style.position = 'fixed';
+                            backdrop.style.top = '0';
+                            backdrop.style.left = '0';
+                            backdrop.style.width = '100%';
+                            backdrop.style.height = '100%';
+                            backdrop.style.zIndex = '1040';
+                            backdrop.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+                            document.body.appendChild(backdrop);
+                        }
+                        
+                        console.log('Modal opened manually');
+                    }
+                }
+            } else {
+                console.error('Modal element not found');
+                alert('ไม่พบ Modal element');
+            }
+        }
+
+        function downloadRevisionDocument() {
+            alert('กำลังดาวน์โหลดเอกสารการแก้ไขเสนอหัวข้อ...');
+        }
+
+        function downloadAllDocuments() {
+            alert('กำลังดาวน์โหลดเอกสารทั้งหมด...');
+        }
+
+        // Function to close modal manually
+        function closeModal() {
+            const modalElement = document.getElementById('projectDetailsModal');
+            if (modalElement) {
+                modalElement.style.display = 'none';
+                modalElement.classList.remove('show');
+                document.body.classList.remove('modal-open');
+                
+                // Remove backdrop
+                const backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) {
+                    backdrop.remove();
+                }
+                
+                console.log('Modal closed manually');
+            }
+        }
+
+        // Add click event to close button
+        function setupModalCloseEvents() {
+            const closeButtons = document.querySelectorAll('[data-bs-dismiss="modal"]');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', closeModal);
+            });
+
+            // Close modal when clicking outside
+            const modalElement = document.getElementById('projectDetailsModal');
+            if (modalElement) {
+                modalElement.addEventListener('click', function(e) {
+                    if (e.target === modalElement) {
+                        closeModal();
+                    }
+                });
+            }
+
+            // Add backdrop click event
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-backdrop')) {
+                    closeModal();
+                }
+            });
+        }
+
+
         function exportReport() {
             const reportType = document.getElementById('reportType').value;
             const selectedFormat = document.querySelector('.format-card.selected').dataset.format;
@@ -721,6 +1017,8 @@
         let reportManager;
         document.addEventListener('DOMContentLoaded', function() {
             reportManager = new ReportManager();
+            setupModalCloseEvents();
+            console.log('Report system initialized');
         });
     </script>
 </body>

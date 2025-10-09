@@ -25,6 +25,82 @@ html, body { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font); color: var(--dark); background: #fff; }
 
+/* ===== Report Header Styles ===== */
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.report-header .btn {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.report-header .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  background-color: #2563eb !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+.report-header .btn i {
+  font-size: 0.9rem;
+}
+
+/* ===== Modal Backdrop Styles ===== */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.show {
+  display: block !important;
+}
+
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+/* ===== Project Details Modal Specific Styles ===== */
+#projectDetailsModal .modal-content {
+  border: none;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+#projectDetailsModal .card {
+  transition: transform 0.2s ease;
+}
+
+#projectDetailsModal .card:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== Project Details Modal Content Styling ===== */
+#projectDetailsModal .card {
+  border: 1px solid #e5e7eb;
+  background-color: #f8fafc;
+}
+
+#projectDetailsModal .card-body {
+  background-color: white;
+}
+
+#projectDetailsModal .text-primary {
+  color: #2563eb !important;
+}
+
+#projectDetailsModal .text-success {
+  color: #16a34a !important;
+}
+
+#projectDetailsModal .text-info {
+  color: #3b82f6 !important;
+}
+
 /* ===== Footer ===== */
 .main-footer {
   border-top: 1px solid #dee2e6;
