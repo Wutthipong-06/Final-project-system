@@ -25,7 +25,7 @@
       </div>
       <!--  -->
       <nav class="side-nav">
-        <a class="side-link" href="#"><span><i class="fa-solid fa-house"></i></span>กรุณาเข้าสู่ระบบ</a>
+        <a class="side-link" href="news.html"><span><i class="fa-solid fa-house"></i></span>ข่าวจากมหาวิทยาลัย</a>
       </nav>
 
       <!-- Contact to admin -->
@@ -53,68 +53,107 @@
           </div>
         </div>
         <div class="button-container ms-auto">
-          <a href="student/project-management.html"><button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">เข้าสู่ระบบ</button></a>
+          <a href="#role-selection"><button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">เข้าสู่ระบบ</button></a>
         </div>
       </nav>
 
 
       <!-- ===== Body Section ===== -->
     <section class="body-section">
-      <!-- ===== Login Section ===== -->
-      <div class="login-container">
-        <div class="login-card">
-          <!-- Teal Header -->
-          <div class="login-header">
-            <i class="fa-solid fa-arrow-right me-2"></i>
-            <span>กรุณาป้อน ICIT Account และรหัสผ่าน</span>
+      <!-- ===== Role Section ===== -->
+      <div class="role-selection-container" id="role-selection">
+        <div class="role-header">
+          <h2 class="role-title">เลือกประเภทผู้ใช้งาน</h2>
+          <p class="role-subtitle">กรุณาเลือกประเภทผู้ใช้งานของคุณเพื่อเข้าสู่ระบบ</p>
+        </div>
+        
+        <div class="role-cards">
+          <!-- นักศึกษา Card -->
+          <div class="role-card student-card" onclick="window.location.href='student/login-student.html'">
+            <div class="role-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="role-content">
+              <h3 class="role-name">นักศึกษา</h3>
+              <p class="role-description">เข้าสู่ระบบสำหรับนักศึกษา เพื่อจัดการโครงงานและติดตามความคืบหน้า</p>
+              <div class="role-features">
+                <span class="feature-item">
+                  <i class="fas fa-project-diagram"></i>
+                  จัดการโครงงาน
+                </span>
+                <span class="feature-item">
+                  <i class="fas fa-chart-line"></i>
+                  ติดตามความคืบหน้า
+                </span>
+              </div>
+            </div>
+            <div class="role-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
           </div>
-          
-          <!-- Login Form -->
-          <div class="login-body">
-            <form class="login-form" autocomplete="on">
-              <div class="form-group">
-                <label for="account" class="form-label">ICIT Account</label>
-                <input type="text" id="account" class="form-control" placeholder="บัญชีผู้ใช้" />
+
+          <!-- อาจารย์ Card -->
+          <div class="role-card advisor-card" onclick="window.location.href='advisor/login-advisor.html'">
+            <div class="role-icon">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="role-content">
+              <h3 class="role-name">อาจารย์</h3>
+              <p class="role-description">เข้าสู่ระบบสำหรับอาจารย์ เพื่อให้คำปรึกษาและตรวจสอบโครงงานนักศึกษา</p>
+              <div class="role-features">
+                <span class="feature-item">
+                  <i class="fas fa-users"></i>
+                  จัดการนักศึกษา
+                </span>
+                <span class="feature-item">
+                  <i class="fas fa-clipboard-check"></i>
+                  ตรวจสอบโครงงาน
+                </span>
               </div>
-              
-              <div class="form-group">
-                <label for="password" class="form-label">รหัสผ่าน</label>
-                <div class="password-input-group">
-                  <input type="password" id="password" class="form-control" placeholder="รหัสผ่าน" />
-                  <button class="password-toggle" type="button" id="togglePassword">
-                    <i class="fa-regular fa-eye"></i>
-                  </button>
-                </div>
+            </div>
+            <div class="role-arrow">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+
+          <!-- เจ้าหน้าที่ Card -->
+          <div class="role-card admin-card" onclick="window.location.href='admin/login-admin.html'">
+            <div class="role-icon">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="role-content">
+              <h3 class="role-name">เจ้าหน้าที่</h3>
+              <p class="role-description">เข้าสู่ระบบสำหรับเจ้าหน้าที่ เพื่อจัดการระบบและดูสถิติภาพรวม</p>
+              <div class="role-features">
+                <span class="feature-item">
+                  <i class="fas fa-cogs"></i>
+                  จัดการระบบ
+                </span>
+                <span class="feature-item">
+                  <i class="fas fa-chart-bar"></i>
+                  ดูสถิติ
+                </span>
               </div>
-              
-              <button type="submit" class="login-btn">เข้าสู่ระบบ</button>
-            </form>
-            
-            <!-- Links Section -->
-            <div class="login-links">
-              <ul>
-                <li class="blue-link">
-                  <span class="bullet blue"></span>
-                  <a href="#">เปิดบัญชี ICIT ACCOUNT</a>
-                </li>
-                <li class="green-link">
-                  <span class="bullet green"></span>
-                  <a href="#">ลืมรหัสผ่าน ICIT ACCOUNT</a>
-                </li>
-                <li class="blue-link">
-                  <span class="bullet blue"></span>
-                  <a href="#">คู่มือการลงทะเบียนเรียน</a>
-                </li>
-                <li class="green-link">
-                  <span class="bullet green"></span>
-                  <a href="#">ประเมินความพึงพอใจการใช้งานระบบ</a>
-                </li>
-              </ul>
+            </div>
+            <div class="role-arrow">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
         </div>
       </div>
     </section>
+    
+    <!-- ===== Footer ===== -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="contact-info">
+            <p>Copyright © 2025 ระบบจัดการโครงงาน</p>
+            <a href="https://kmutnb.ac.th/">King Mongkut's University of Technology North Bangkok</a>
+          </div>
+        </div>
+      </div>
+    </footer>
 
       </div>
     </div>

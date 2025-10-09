@@ -16,7 +16,7 @@
     <!-- ===== Left Sidebar ===== -->
     <aside class="sidebar">
     <div class="sidebar-header">
-        <div class="app-icon"><img src="./imgs/unnamed.png" alt="" width="60"></div>
+        <div class="app-icon"><img src="../imgs/unnamed.png" alt="" width="60"></div>
         <div class="app-meta">
         <div class="app-name">ระบบจัดการโครงงาน</div>
         <div class="app-ver">ภาควิชาเทคโนโลยีสารสนเทศ</div>
@@ -26,11 +26,12 @@
     <!--  -->
     <nav class="side-nav">
         <a class="side-link active" href="../student/project-management.html"><span><i class="fa-solid fa-table"></i></span>จัดการโครงงาน</a>
-        <a class="side-link" href="report.html"><span><i class="fa-solid fa-file"></i></span>รายงาน</a>
+        <a class="side-link" href="../student/project-management-student.html"><span><i class="fa-solid fa-table"></i></span>โครงงานของฉัน</a>
+        <a class="side-link" href="#"><span><i class="fa-solid fa-file"></i></span>รายงาน</a>
     </nav>
     <!-- Contact to admin -->
     <div class="contact-container">
-        <img src="./imgs/maintain.png" alt="" width="80">
+        <img src="../imgs/maintain.png" alt="" width="80">
         <h6>กรณีที่พบปัญหาการใช้งาน</h6>
         <div class="contact">
         <p>ติดต่อได้ที่ 02-555-2000</p>
@@ -43,14 +44,14 @@
     <div class="main-content">
     <nav class="top-bar">
         <div class="logo">
-        <img src="./imgs/kmutnb_index_Logo.png" alt="" width="40" height="40">
+        <img src="../imgs/kmutnb_index_Logo.png" alt="" width="40" height="40">
         <div class="text">
             <p>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
             <p>KING MONGKUT'S UNIVERSITY OF TECHNOLOGY NORTH BANGKOK</p>
         </div>
         </div>
         <div class="button-container ms-auto">
-        <a href="../index.html"><button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">เข้าสู่ระบบ</button></a>
+        <a href="../index.html"><button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">ออกจากระบบ</button></a>
         </div>
     </nav>
 
@@ -66,11 +67,6 @@
                             <p class="page-subtitle">จัดการและติดตามรายงานความก้าวหน้าและรายงานสุดท้ายของโครงงาน</p>
                         </div>
                     </div>
-                    <div class="col-auto">
-                        <button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;" data-bs-toggle="modal" data-bs-target="#exportReportModal">
-                            <i class="fa-solid fa-file-export me-2"></i>ส่งออกรายงาน
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -83,7 +79,7 @@
                                 <i class="fa-solid fa-file-lines"></i>
                             </div>
                             <div class="stat-content">
-                                <h3 class="stat-number">1</h3>
+                                <h3 class="stat-number">2</h3>
                                 <p class="stat-label">รายงานทั้งหมด</p>
                             </div>
                         </div>
@@ -326,16 +322,8 @@
                         <div class="report-card">
                             <div class="report-header">
                                 <div class="report-badges">
-                                    <span class="badge badge-progress">ความก้าวหน้า</span>
+                                    <span class="badge badge-progress">ยื่นสอบโครงงาน</span>
                                     <span class="badge badge-submitted">ส่งแล้ว</span>
-                                </div>
-                                <div class="report-actions">
-                                    <button class="btn-action" title="ดูรายงาน" onclick="viewReport(1)">
-                                        <i class="fa-regular fa-eye"></i>
-                                    </button>
-                                    <button class="btn-action" title="ดาวน์โหลด" onclick="downloadReport(1)">
-                                        <i class="fa-regular fa-file-arrow-down"></i>
-                                    </button>
                                 </div>
                             </div>
                             <div class="report-content">
@@ -345,44 +333,56 @@
                                     <div class="detail-row">
                                         <div class="detail-item">
                                             <span class="detail-label">นักศึกษา</span>
-                                            <span class="detail-value">นาย ธนาคาร ดีใจ</span>
+                                            <span class="detail-value">นาย วุฒิพงศ์ ว่องไว</span>
+                                            <span class="detail-value">นาย ปุญญพัฒน์ตนัย มั่นคง</span>
                                         </div>
                                         <div class="detail-item">
                                             <span class="detail-label">อาจารย์ที่ปรึกษา</span>
                                             <span class="detail-value">รศ.ดร.อนิราช มิ่งขวัญ</span>
                                         </div>
-                                    </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Report Card 2 -->
+                    <div class="col-lg-6" data-type="progress" data-status="submitted" data-month="12">
+                        <div class="report-card">
+                            <div class="report-header">
+                                <div class="report-badges">
+                                    <span class="badge badge-progress">ยื่นสอบโปรเจกต์</span>
+                                    <span class="badge badge-pending">รอส่ง</span>
+                                </div>
+                            </div>
+                            <div class="report-content">
+                                <h5 class="report-title">รายงานความก้าวหน้า โครงงาน AI Warehouse</h5>
+                                <p class="report-description">ระบบจัดการคลังสินค้าอัจฉริยะด้วย IoT และ AI</p>
+                                <div class="report-details">
                                     <div class="detail-row">
                                         <div class="detail-item">
-                                            <span class="detail-label">ขนาดไฟล์</span>
-                                            <span class="detail-value">2.5 MB</span>
-            </div>
+                                            <span class="detail-label">นักศึกษา</span>
+                                            <span class="detail-value">นาย วุฒิพงศ์ ว่องไว</span>
+                                            <span class="detail-value">นาย ปุญญพัฒน์ตนัย มั่นคง</span>
+                                        </div>
                                         <div class="detail-item">
-                                            <span class="detail-label">เวอร์ชัน</span>
-                                            <span class="detail-value">v2.1</span>
-                </div>
-                                        <div class="detail-item">
-                                            <span class="detail-label">วันที่ส่ง</span>
-                                            <span class="detail-value highlight">15/12/2567</span>
-                </div>
-                                        <div class="detail-item">
-                                            <span class="detail-label">กำหนดส่ง</span>
-                                            <span class="detail-value">20/12/2567</span>
-                </div>
-            </div>
+                                            <span class="detail-label">อาจารย์ที่ปรึกษา</span>
+                                            <span class="detail-value">รศ.ดร.อนิราช มิ่งขวัญ</span>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                        </div>
-                        </div>
                     </div>
                     </div>
                     </div>
                 </div>
             </div>
         </div>
-    
     </section>
-    </div>
-    </div>
+
 
     <!-- ===== Export Report Modal ===== -->
     <div class="modal fade" id="exportReportModal" tabindex="-1" aria-labelledby="exportReportModalLabel" aria-hidden="true">

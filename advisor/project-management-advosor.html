@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>จัดการโครงงาน — ระบบจัดการโครงงาน</title>
+    <link rel="icon" href="./imgs/kmutnb_index_Logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="https://kit.fontawesome.com/ca7b0a986d.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="app">
+        <div class="app-content">
+        <!-- ===== Left Sidebar ===== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="app-icon">
+                    <img src="../imgs/unnamed.png" alt="โลโก้ ภาควิชา" width="60" />
+                </div>
+                <div class="app-meta">
+                    <div class="app-name">ระบบจัดการโครงงาน</div>
+                    <div class="app-ver">ภาควิชาเทคโนโลยีสารสนเทศ</div>
+                    <div class="app-ver">เวอร์ชัน 1.0</div>
+                </div>
+            </div>
+            <nav class="side-nav">
+                <a class="side-link active" href="dashboard.html" aria-current="page">
+                <span><i class="fa-solid fa-grip"></i></span>
+                แดชบอร์ด
+                </a>
+                <a class="side-link active" href="project-management-advosor.html"><span><i class="fa-solid fa-table"></i></span>จัดการโครงงาน</a>
+            </nav>
+            <!-- Contact to admin -->
+            <div class="contact-container">
+                <img src="../imgs/maintain.png" alt="รูปการติดต่อ" width="80" />
+                <h6>กรณีที่พบปัญหาการใช้งาน</h6>
+                <div class="contact">
+                    <p>ติดต่อได้ที่ 02-555-2000</p>
+                    <p>กลุ่มงานทะเบียนฯ ต่อ 1628-1635</p>
+                    <p>บัณฑิตวิทยาลัย ต่อ 2406, 2413 - 2415</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== Content Area ===== -->
+        <div class="main-content">
+            <nav class="top-bar">
+                <div class="logo">
+                    <img src="../imgs/kmutnb_index_Logo.png" alt="โลโก้มหาวิทยาลัย" width="40" height="40" />
+                    <div class="text">
+                        <p>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
+                        <p>KING MONGKUT'S UNIVERSITY OF TECHNOLOGY NORTH BANGKOK</p>
+                    </div>
+                </div>
+                <div class="button-container ms-auto">
+                    <a href="../index.html">
+                        <button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">ออกจากระบบ</button>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- ===== Body Section ===== -->
+            <section class="body-section">
+                <div class="container-fluid px-0">
+                    <!-- Header Section -->
+                    <div class="row align-items-center mb-4">
+                        <div class="col">
+                            <h2 class="fw-bold mb-1">จัดการโครงงาน</h2>
+                            <div class="text-muted">ระบบติดตามโครงงานพิเศษและสหกิจศึกษา ภาควิชาเทคโนโลยีสารสนเทศ</div>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn" style="background-color: #f77100; color: white;" data-bs-toggle="modal" data-bs-target="#addProjectModal">
+                                <i class="fa-solid fa-plus me-2"></i>ยื่นสอบโครงงาน
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Section -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                                <input type="text" class="form-control" placeholder="ค้นหาโครงงาน, นักศึกษา หรือหัวข้อ..." id="searchInput">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <select class="form-select" id="statusFilter">
+                                                <option value="">สถานะทั้งหมด</option>
+                                                <option value="proposed">เสนอหัวข้อ</option>
+                                                <option value="approved">อนุมัติหัวข้อ</option>
+                                                <option value="topic_exam">สอบหัวข้อ</option>
+                                                <option value="topic_passed">ผ่านสอบหัวข้อ</option>
+                                                <option value="in_progress">กำลังดำเนินการ</option>
+                                                <option value="final_exam">สอบจบ</option>
+                                                <option value="completed">เสร็จสิ้น</option>
+                                                <option value="failed">ไม่ผ่าน</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <select class="form-select" id="typeFilter">
+                                                <option value="">ประเภททั้งหมด</option>
+                                                <option value="special">โครงงานพิเศษ</option>
+                                                <option value="coop">สหกิจศึกษา</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <select class="form-select" id="yearFilter">
+                                                <option value="">ปีการศึกษาทั้งหมด</option>
+                                                <option value="2567">2567</option>
+                                                <option value="2568">2568</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                                                <i class="fa-solid fa-refresh me-1"></i>รีเซ็ต
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Projects Grid -->
+                    <div class="row g-4" id="projectsGrid">
+                        <!-- Project cards will be dynamically generated here -->
+                    </div>
+                </div>
+            </section>
+    <!-- Add Project Modal -->
+    <div class="modal fade" id="addProjectModal" tabindex="-1" aria-labelledby="addProjectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addProjectModalLabel">เพิ่มโครงงานใหม่</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProjectForm">
+                        <div class="row g-3">
+                            <!-- Project Type -->
+                            <div class="col-md-6">
+                                <label for="projectType" class="form-label">ประเภทโครงงาน <span class="text-danger">*</span></label>
+                                <select class="form-select" id="projectType" required>
+                                    <option value="">เลือกประเภทโครงงาน</option>
+                                    <option value="special">โครงงานพิเศษ</option>
+                                    <option value="coop">สหกิจศึกษา</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Academic Year -->
+                            <div class="col-md-6">
+                                <label for="academicYear" class="form-label">ปีการศึกษา <span class="text-danger">*</span></label>
+                                <select class="form-select" id="academicYear" required>
+                                    <option value="">เลือกปีการศึกษา</option>
+                                    <option value="2567">2567</option>
+                                    <option value="2568">2568</option>
+                                </select>
+                            </div>
+
+                            <!-- Project Title Thai -->
+                            <div class="col-12">
+                                <label for="projectTitleThai" class="form-label">ชื่อโครงงาน (ภาษาไทย) <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="projectTitleThai" placeholder="ระบุชื่อโครงงานเป็นภาษาไทย" required>
+                            </div>
+
+                            <!-- Project Title English -->
+                            <div class="col-12">
+                                <label for="projectTitleEnglish" class="form-label">ชื่อโครงงาน (ภาษาอังกฤษ)</label>
+                                <input type="text" class="form-control" id="projectTitleEnglish" placeholder="Project Title in English">
+                            </div>
+
+                            <!-- Project Description -->
+                            <div class="col-12">
+                                <label for="projectDescription" class="form-label">รายละเอียดโครงงาน <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="projectDescription" rows="4" placeholder="อธิบายรายละเอียดของโครงงาน" required></textarea>
+                            </div>
+
+                            <!-- Students Section -->
+                            <div class="col-12">
+                                <h6 class="mb-3">ข้อมูลนักศึกษา <span class="text-danger">*</span></h6>
+                                <div id="studentsContainer">
+                                    <div class="student-row mb-3 p-3 border rounded">
+                                        <div class="row g-3">
+                                            <div class="col-md-4">
+                                                <label class="form-label">รหัสนักศึกษา</label>
+                                                <input type="text" class="form-control student-id" placeholder="รหัสนักศึกษา" required>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">ชื่อ-นามสกุล</label>
+                                                <input type="text" class="form-control student-name" placeholder="ชื่อ-นามสกุล" required>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">สาขา</label>
+                                                <select class="form-select student-major">
+                                                    <option value="">เลือกสาขา</option>
+                                                    <option value="IT">เทคโนโลยีสารสนเทศ (IT)</option>
+                                                    <option value="ITT">เทคโนโลยีสารสนเทศ เทียบโอน (ITT)</option>
+                                                    <option value="ITI">เทคโนโลยีสารสนเทศ  ต่อเนื่อง (ITI)</option>
+                                                    <option value="INE">วิศวสารสนเทศและเครือข่าย (INE)</option>
+                                                    <option value="INET">วิศวสารสนเทศและเครือข่าย เทียบโอน (INET)</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="addStudent()">
+                                    <i class="fa-solid fa-plus me-1"></i>เพิ่มนักศึกษา
+                                </button>
+                            </div>
+
+                            <!-- Organization (for Co-op) -->
+                            <div class="col-12" id="organizationSection" style="display: none;">
+                                <label for="organization" class="form-label">องค์กรสหกิจศึกษา</label>
+                                <select class="form-select" id="organization">
+                                    <option value="">เลือกองค์กร</option>
+                                    <option value="org1">บริษัท เทคโนโลยี จำกัด</option>
+                                    <option value="org2">บริษัท ซอฟต์แวร์ จำกัด</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-primary" onclick="submitProject()">บันทึกโครงงาน</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-labelledby="projectDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="projectDetailModalLabel">รายละเอียดโครงงาน</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="projectDetailContent">
+                                <!-- Project details will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            <!-- ===== Footer ===== -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="contact-info">
+                            <p>Copyright © 2025 ระบบจัดการโครงงาน</p>
+                            <a href="https://kmutnb.ac.th/">King Mongkut's University of Technology North Bangkok</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/project-management-advisor.js"></script>
+</body>
+</html>

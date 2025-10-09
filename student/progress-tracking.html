@@ -18,7 +18,7 @@
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="app-icon">
-                    <img src="./imgs/unnamed.png" alt="โลโก้ ภาควิชา" width="60" />
+                    <img src="../imgs/unnamed.png" alt="โลโก้ ภาควิชา" width="60" />
                 </div>
                 <div class="app-meta">
                     <div class="app-name">ระบบจัดการโครงงาน</div>
@@ -28,11 +28,12 @@
             </div>
             <nav class="side-nav">
                 <a class="side-link" href="project-management.html"><span><i class="fa-solid fa-table"></i></span>จัดการโครงงาน</a>
-                <a class="side-link" href="../advisor/report.html"><span><i class="fa-solid fa-file"></i></span>รายงาน</a>
+                <a class="side-link" href="project-management-student.html"><span><i class="fa-solid fa-table"></i></span>โครงงานของฉัน</a>
+                <a class="side-link" href="report-student.html"><span><i class="fa-solid fa-file"></i></span>รายงาน</a>
             </nav>
             <!-- Contact to admin -->
             <div class="contact-container">
-                <img src="./imgs/maintain.png" alt="รูปการติดต่อ" width="80" />
+                <img src="../imgs/maintain.png" alt="รูปการติดต่อ" width="80" />
                 <h6>กรณีที่พบปัญหาการใช้งาน</h6>
                 <div class="contact">
                     <p>ติดต่อได้ที่ 02-555-2000</p>
@@ -46,7 +47,7 @@
         <div class="main-content">
             <nav class="top-bar">
                 <div class="logo">
-                    <img src="./imgs/kmutnb_index_Logo.png" alt="โลโก้มหาวิทยาลัย" width="40" height="40" />
+                    <img src="../imgs/kmutnb_index_Logo.png" alt="โลโก้มหาวิทยาลัย" width="40" height="40" />
                     <div class="text">
                         <p>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
                         <p>KING MONGKUT'S UNIVERSITY OF TECHNOLOGY NORTH BANGKOK</p>
@@ -89,10 +90,10 @@
                                             <p class="text-muted mb-2" id="projectSubtitle">Smart Warehouse Management System with IoT and AI</p>
                                             <div class="row g-3">
                                                 <div class="col-md-6">
-                                                    <strong>นักศึกษา:</strong> <span id="projectStudents">นาย ธนาคาร ดีใจ, นางสาว สุนิสา วิทยา</span>
+                                                    <strong>นักศึกษา:</strong> <span id="projectStudents">นายวุฒิพงศ์ ว่องไว,นายปุญญพัฒน์ดนัย มั่นคง</span>
                                                 </div>
                                                 <div class="col-md-6">
-                                                    <strong>อาจารย์ที่ปรึกษา:</strong> <span id="projectAdvisor">ดร. วิชัย เทคโนโลยี</span>
+                                                    <strong>อาจารย์ที่ปรึกษา:</strong> <span id="projectAdvisor">รศ.ดร.อนิราช มิ่งขวัญ</span>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <strong>วันที่เริ่มต้น:</strong> <span id="projectStartDate">01/08/2567</span>
@@ -139,6 +140,18 @@
                     </div>
                 </div>
             </section>
+            
+            <!-- ===== Footer ===== -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="contact-info">
+                            <p>Copyright © 2025 ระบบจัดการโครงงาน</p>
+                            <a href="https://kmutnb.ac.th/">King Mongkut's University of Technology North Bangkok</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
         </div>
         </div>
     </div>
@@ -154,30 +167,6 @@
                 <div class="modal-body">
                     <form id="addProgressForm">
                         <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="progressWeek" class="form-label">สัปดาห์ที่ <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="progressWeek" min="1" max="52" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="progressDate" class="form-label">วันที่รายงาน <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="progressDate" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="progressPercentage" class="form-label">เปอร์เซ็นต์ความก้าวหน้า <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <input type="number" class="form-control" id="progressPercentage" min="0" max="100" required>
-                                    <span class="input-group-text">%</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="progressStatus" class="form-label">สถานะ</label>
-                                <select class="form-select" id="progressStatus">
-                                    <option value="on_track">ตามแผน</option>
-                                    <option value="ahead">เร็วกว่าแผน</option>
-                                    <option value="behind">ช้ากว่าแผน</option>
-                                    <option value="blocked">ติดขัด</option>
-                                </select>
-                            </div>
                             <div class="col-12">
                                 <label for="progressDescription" class="form-label">รายละเอียดความก้าวหน้า <span class="text-danger">*</span></label>
                                 <textarea class="form-control" id="progressDescription" rows="4" placeholder="อธิบายสิ่งที่ทำในสัปดาห์นี้" required></textarea>
@@ -253,6 +242,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./js/progress-tracking.js"></script>
+    <script src="../js/progress-tracking.js"></script>
 </body>
 </html>

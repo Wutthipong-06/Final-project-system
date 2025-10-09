@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>โครงงาน IT — ระบบจัดการโครงงาน</title>
+  <link rel="icon" href="./imgs/kmutnb_index_Logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="https://kit.fontawesome.com/ca7b0a986d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="app-content">
+      <!-- ===== Left Sidebar ===== -->
+      <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="app-icon"><img src="../imgs/unnamed.png" alt="" width="60"></div>
+        <div class="app-meta">
+          <div class="app-name">ระบบจัดการโครงงาน</div>
+          <div class="app-ver">ภาควิชาเทคโนโลยีสารสนเทศ</div>
+          <div class="app-ver">เวอร์ชัน 1.0</div>
+        </div>
+      </div>
+      <!--  -->
+      <nav class="side-nav">
+        <a class="side-link active" href="dashboard-admin.html"><span><i class="fa-solid fa-grip"></i></span>แดชบอร์ด</a>
+        <a class="side-link" href="student-management.html"><span><i class="fa-solid fa-house"></i></span>จัดการนักศึกษา</a>
+        <a class="side-link" href="statistics.html"><span><i class="fa-solid fa-chart-simple"></i></span>สถิติ</a>
+        <a class="side-link" href="settings.html"><span><i class="fa-solid fa-gear"></i></span>การตั้งค่า</a>
+      </nav>
+
+      <!-- Contact to admin -->
+      <div class="contact-container">
+        <img src="../imgs/maintain.png" alt="" width="120">
+        <h6>กรณีที่พบปัญหาการใช้งาน</h6>
+        <div class="contact">
+          <p>ติดต่อได้ที่ 02-555-2000</p>
+          <p>กลุ่มงานทะเบียนฯ ต่อ 1628-1635</p>
+          <p>บัณฑิตวิทยาลัย ต่อ 2406, 2413 - 2415</p>
+          <p>กลุ่มงานการเงิน ต่อ 1602 -1605</p>
+          <p>งานกองทุน ต่อ 1150, 1161</p>
+        </div>
+      </div>      
+    </aside>
+
+    <!-- ===== Content Area ===== -->
+    <div class="main-content">
+      <nav class="top-bar">
+        <div class="logo">
+          <img src="../imgs/kmutnb_index_Logo.png" alt="" width="40" height="40">
+          <div class="text">
+            <p>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
+            <p>KING MONGKUT'S UNIVERSITY OF TECHNOLOGY NORTH BANGKOK</p>
+          </div>
+        </div>
+        <div class="button-container ms-auto">
+          <a href="../index.html"><button class="btn" style="background-color: #f77100; border-radius: 10px; color: white;">ออกจากระบบ</button></a>
+        </div>
+      </nav>
+
+
+      <!-- ===== Body Section ===== -->
+    <section class="body-section">
+      <!-- ===== Project List Section ===== -->
+      <div class="container-fluid px-4 py-4">
+        <div class="row">
+          <div class="col-12">
+            <!-- Header Section -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="text-primary mb-2">
+                  <i class="fas fa-clipboard-list me-2"></i>
+                  รายการโครงงานของนักศึกษา
+                </h2>
+                <p class="text-muted mb-0">รายการโครงงานทั้งหมดในระบบ</p>
+              </div>
+            </div>
+
+            <!-- Filter and Search Section -->
+            <div class="card mb-4">
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">ค้นหาโครงงาน</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      <input type="text" class="form-control" placeholder="ชื่อโครงงาน, ชื่อนักศึกษา, หรือรหัสนักศึกษา">
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">สถานะโครงงาน</label>
+                    <select class="form-select">
+                      <option value="">ทั้งหมด</option>
+                      <option value="draft">ร่าง</option>
+                      <option value="submitted">ส่งแล้ว</option>
+                      <option value="approved">อนุมัติ</option>
+                      <option value="rejected">ปฏิเสธ</option>
+                      <option value="completed">เสร็จสิ้น</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">ปีการศึกษา</label>
+                    <select class="form-select">
+                      <option value="">ทั้งหมด</option>
+                      <option value="2024">2567</option>
+                      <option value="2023">2566</option>
+                      <option value="2022">2565</option>
+                    </select>
+                  </div>
+                  <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-outline-secondary w-100">
+                      <i class="fas fa-filter me-2"></i>กรอง
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="card">
+              <div class="card-header bg-white border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0">รายการโครงงาน (ทั้งหมด 25 โครงงาน)</h5>
+                  <div class="d-flex gap-2">
+                    <div class="btn-group" role="group">
+                      <input type="radio" class="btn-check" name="view" id="gridView" autocomplete="off">
+                      <label class="btn btn-outline-primary" for="gridView">
+                        <i class="fas fa-th"></i>
+                      </label>
+                      <input type="radio" class="btn-check" name="view" id="listView" autocomplete="off" checked>
+                      <label class="btn btn-outline-primary" for="listView">
+                        <i class="fas fa-list"></i>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th class="border-0 ps-4">
+                          <input type="checkbox" class="form-check-input">
+                        </th>
+                        <th class="border-0">รายชื่อโครงงาน</th>
+                        <th class="border-0">ชื่อผู้จัดทำ</th>
+                        <th class="border-0">อาจารย์ที่ปรึกษา</th>
+                        <th class="border-0">สถานะ</th>
+                        <th class="border-0">วันที่ส่ง</th>
+                        <th class="border-0 text-center">จัดการ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Project 1 -->
+                      <tr>
+                        <td class="ps-4">
+                          <input type="checkbox" class="form-check-input">
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="me-3">
+                              <i class="fas fa-file-code text-primary fs-4"></i>
+                            </div>
+                            <div>
+                              <h6 class="mb-1">ระบบจัดการร้านค้าออนไลน์</h6>
+                              <small class="text-muted">IT-2024-001</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1 fw-semibold">นายสมชาย ใจดี</p>
+                            <small class="text-muted">65010001</small>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1">ผศ.ดร.สมศรี สุขใส</p>
+                            <small class="text-muted">ภาควิชา IT</small>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge bg-success-subtle text-success border border-success-subtle">
+                            <i class="fas fa-check-circle me-1"></i>เสร็จสิ้น
+                          </span>
+                        </td>
+                        <td>
+                          <small class="text-muted">15 มี.ค. 2567</small>
+                        </td>
+                        <td class="text-center">
+                          <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" title="ดูรายละเอียด" onclick="openProjectDetail('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" title="แก้ไข" onclick="openProjectEdit('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" title="ลบ">
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- Project 2 -->
+                      <tr>
+                        <td class="ps-4">
+                          <input type="checkbox" class="form-check-input">
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="me-3">
+                              <i class="fas fa-mobile-alt text-info fs-4"></i>
+                            </div>
+                            <div>
+                              <h6 class="mb-1">แอปพลิเคชันจัดการงาน</h6>
+                              <small class="text-muted">IT-2024-002</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1 fw-semibold">นางสาวสมหญิง รักดี</p>
+                            <small class="text-muted">65010002</small>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1">อ.ดร.วิชัย ใจงาม</p>
+                            <small class="text-muted">ภาควิชา IT</small>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
+                            <i class="fas fa-clock me-1"></i>รอการตรวจสอบ
+                          </span>
+                        </td>
+                        <td>
+                          <small class="text-muted">20 มี.ค. 2567</small>
+                        </td>
+                        <td class="text-center">
+                          <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" title="ดูรายละเอียด" onclick="openProjectDetail('IT-2024-002')" data-project-id="IT-2024-002">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" title="แก้ไข" onclick="openProjectEdit('IT-2024-002')" data-project-id="IT-2024-002">
+                              <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" title="ลบ">
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- Project 3 -->
+                      <tr>
+                        <td class="ps-4">
+                          <input type="checkbox" class="form-check-input">
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="me-3">
+                              <i class="fas fa-robot text-secondary fs-4"></i>
+                            </div>
+                            <div>
+                              <h6 class="mb-1">ระบบ AI สำหรับการวินิจฉัยโรค</h6>
+                              <small class="text-muted">IT-2024-003</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1 fw-semibold">นายวิชัย เก่งดี</p>
+                            <small class="text-muted">65010003</small>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1">รศ.ดร.สมบูรณ์ ใจดี</p>
+                            <small class="text-muted">ภาควิชา IT</small>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                            <i class="fas fa-paper-plane me-1"></i>ส่งแล้ว
+                          </span>
+                        </td>
+                        <td>
+                          <small class="text-muted">25 มี.ค. 2567</small>
+                        </td>
+                        <td class="text-center">
+                          <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" title="ดูรายละเอียด" onclick="openProjectDetail('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" title="แก้ไข" onclick="openProjectEdit('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" title="ลบ">
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- Project 4 -->
+                      <tr>
+                        <td class="ps-4">
+                          <input type="checkbox" class="form-check-input">
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="me-3">
+                              <i class="fas fa-gamepad text-success fs-4"></i>
+                            </div>
+                            <div>
+                              <h6 class="mb-1">เกม 2D Platformer</h6>
+                              <small class="text-muted">IT-2024-004</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1 fw-semibold">นางสาวสุดา สวยงาม</p>
+                            <small class="text-muted">65010004</small>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1">ผศ.ดร.สมพร ใจงาม</p>
+                            <small class="text-muted">ภาควิชา IT</small>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
+                            <i class="fas fa-edit me-1"></i>ร่าง
+                          </span>
+                        </td>
+                        <td>
+                          <small class="text-muted">-</small>
+                        </td>
+                        <td class="text-center">
+                          <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" title="ดูรายละเอียด" onclick="openProjectDetail('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" title="แก้ไข" onclick="openProjectEdit('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" title="ลบ">
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- Project 5 -->
+                      <tr>
+                        <td class="ps-4">
+                          <input type="checkbox" class="form-check-input">
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="me-3">
+                              <i class="fas fa-shield-alt text-danger fs-4"></i>
+                            </div>
+                            <div>
+                              <h6 class="mb-1">ระบบรักษาความปลอดภัยเครือข่าย</h6>
+                              <small class="text-muted">IT-2024-005</small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1 fw-semibold">นายกิตติ เก่งมาก</p>
+                            <small class="text-muted">65010005</small>
+                          </div>
+                        </td>
+                        <td>
+                          <div>
+                            <p class="mb-1">อ.ดร.สมศักดิ์ ใจดี</p>
+                            <small class="text-muted">ภาควิชา IT</small>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                            <i class="fas fa-times-circle me-1"></i>ปฏิเสธ
+                          </span>
+                        </td>
+                        <td>
+                          <small class="text-muted">30 มี.ค. 2567</small>
+                        </td>
+                        <td class="text-center">
+                          <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" title="ดูรายละเอียด" onclick="openProjectDetail('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" title="แก้ไข" onclick="openProjectEdit('IT-2024-001')" data-project-id="IT-2024-001">
+                              <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" title="ลบ">
+                              <i class="fas fa-trash"></i>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              
+              <!-- Pagination -->
+              <div class="card-footer bg-white border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <small class="text-muted">แสดง 1-5 จาก 25 รายการ</small>
+                  </div>
+                  <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm mb-0">
+                      <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">ก่อนหน้า</a>
+                      </li>
+                      <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                      </li>
+                      <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                      </li>
+                      <li class="page-item">
+                        <a class="page-link" href="#">3</a>
+                      </li>
+                      <li class="page-item">
+                        <a class="page-link" href="#">4</a>
+                      </li>
+                      <li class="page-item">
+                        <a class="page-link" href="#">5</a>
+                      </li>
+                      <li class="page-item">
+                        <a class="page-link" href="#">ถัดไป</a>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- ===== Footer ===== -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="contact-info">
+            <p>Copyright © 2025 ระบบจัดการโครงงาน</p>
+            <a href="https://kmutnb.ac.th/">King Mongkut's University of Technology North Bangkok</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+      </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal fade" id="projectDetailModal" tabindex="-1" aria-labelledby="projectDetailModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="projectDetailModalLabel">
+              <i class="fas fa-file-code me-2"></i>รายละเอียดโครงงาน
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-8">
+                <div class="card h-100">
+                  <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>ข้อมูลโครงงาน</h6>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">ชื่อโครงงาน:</label>
+                      <p class="form-control-plaintext" id="detailProjectName">ระบบจัดการข้อมูลโครงการพิเศษ</p>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">รหัสโครงงาน:</label>
+                      <p class="form-control-plaintext" id="detailProjectCode">IT-2024-001</p>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">คำอธิบาย:</label>
+                      <p class="form-control-plaintext" id="detailProjectDesc">ระบบจัดการข้อมูลโครงการพิเศษสำหรับภาควิชาเทคโนโลยีสารสนเทศ</p>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">เทคโนโลยีที่ใช้:</label>
+                      <p class="form-control-plaintext" id="detailProjectTech">HTML, CSS, JavaScript, PHP, MySQL</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card h-100">
+                  <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-users me-2"></i>ข้อมูลสมาชิก</h6>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">สมาชิกกลุ่ม:</label>
+                      <div class="list-group list-group-flush">
+                        <div class="list-group-item px-0 py-2">
+                          <small class="text-muted">1.</small> นางสาวพลอยแพรว ทวิรสกุล
+                          <br><small class="text-muted">รหัส: 65010001</small>
+                        </div>
+                        <div class="list-group-item px-0 py-2">
+                          <small class="text-muted">2.</small> นางสาวเพชรพราว ทวิรสกุล
+                          <br><small class="text-muted">รหัส: 65010002</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">อาจารย์ที่ปรึกษา:</label>
+                      <p class="form-control-plaintext">ผศ.ดร.สมศรี สุขใส<br><small class="text-muted">ภาควิชา IT</small></p>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">สถานะ:</label>
+                      <span class="badge bg-success-subtle text-success border border-success-subtle">
+                        <i class="fas fa-check-circle me-1"></i>เสร็จสิ้น
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row mt-3">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>กำหนดการ</h6>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <label class="form-label fw-bold">กำหนดวันสอบหัวข้อ:</label>
+                        <p class="form-control-plaintext">15 มิถุนายน 2567</p>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-bold">กำหนดวันสอบโปรเจค:</label>
+                        <p class="form-control-plaintext">15 สิงหาคม 2567</p>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-bold">ห้องสอบ:</label>
+                        <p class="form-control-plaintext">ห้อง 201 อาคาร 2</p>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-bold">กรรมการ:</label>
+                        <p class="form-control-plaintext">ผศ.ดร.สมศรี สุขใส (ประธาน)<br>อ.ดร.วิชัย ใจงาม (กรรมการ)</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+            <button type="button" class="btn btn-primary" onclick="openProjectEdit('IT-2024-001')" data-project-id="IT-2024-001">
+              <i class="fas fa-edit me-2"></i>แก้ไขข้อมูล
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Edit Modal -->
+    <div class="modal fade" id="projectEditModal" tabindex="-1" aria-labelledby="projectEditModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header bg-warning text-dark">
+            <h5 class="modal-title" id="projectEditModalLabel">
+              <i class="fas fa-edit me-2"></i>แก้ไขข้อมูลโครงงาน
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="projectEditForm">
+              <div class="row">
+                <div class="col-md-8">
+                  <div class="card">
+                    <div class="card-header bg-light">
+                      <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>รายละเอียดโครงงาน</h6>
+                    </div>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">ชื่อโครงงาน:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light" id="editProjectName">ระบบจัดการข้อมูลโครงการพิเศษ</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">รหัสโครงงาน:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light" id="editProjectCode">IT-2024-001</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">คำอธิบาย:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light" id="editProjectDesc">ระบบจัดการข้อมูลโครงการพิเศษสำหรับภาควิชาเทคโนโลยีสารสนเทศ</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">เทคโนโลยีที่ใช้:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light" id="editProjectTech">HTML, CSS, JavaScript, PHP, MySQL</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card">
+                    <div class="card-header bg-light">
+                      <h6 class="mb-0"><i class="fas fa-users me-2"></i>ชื่อสมาชิกกลุ่ม</h6>
+                    </div>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">สมาชิก 1:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light mb-2">นางสาวพลอยแพรว ทวิรสกุล</div>
+                        <div class="form-control-plaintext border rounded p-2 bg-light">65010001</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">สมาชิก 2:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light mb-2">นางสาวเพชรพราว ทวิรสกุล</div>
+                        <div class="form-control-plaintext border rounded p-2 bg-light">65010002</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label fw-bold">อาจารย์ที่ปรึกษา:</label>
+                        <div class="form-control-plaintext border rounded p-2 bg-light" id="editAdvisor">ผศ.ดร.สมศรี สุขใส</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row mt-3">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-header bg-light">
+                      <h6 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>กำหนดการและกรรมการ</h6>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label for="editTopicExamDate" class="form-label fw-bold">กำหนดวันสอบหัวข้อ:</label>
+                            <input type="date" class="form-control" id="editTopicExamDate" value="2024-06-15">
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label for="editProjectExamDate" class="form-label fw-bold">กำหนดวันสอบโปรเจค:</label>
+                            <input type="date" class="form-control" id="editProjectExamDate" value="2024-08-15">
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label for="editExamRoom" class="form-label fw-bold">ระบุห้องสอบ:</label>
+                            <input type="text" class="form-control" id="editExamRoom" value="ห้อง 201 อาคาร 2">
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label for="editProjectStatus" class="form-label fw-bold">สถานะโครงการ:</label>
+                            <select class="form-select" id="editProjectStatus">
+                              <option value="draft">ร่าง</option>
+                              <option value="submitted">ส่งแล้ว</option>
+                              <option value="approved">อนุมัติ</option>
+                              <option value="rejected">ปฏิเสธ</option>
+                              <option value="completed" selected>เสร็จสิ้น</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-4">
+                          <div class="mb-3">
+                            <label for="editCommitteeChairman" class="form-label fw-bold">ประธานกรรมการ:</label>
+                            <select class="form-select" id="editCommitteeChairman">
+                              <option value="">เลือกประธานกรรมการ</option>
+                              <option value="ผศ.ดร.สมศรี สุขใส" selected>ผศ.ดร.สมศรี สุขใส</option>
+                              <option value="อ.ดร.วิชัย ใจงาม">อ.ดร.วิชัย ใจงาม</option>
+                              <option value="รศ.ดร.สมบูรณ์ ใจดี">รศ.ดร.สมบูรณ์ ใจดี</option>
+                              <option value="ผศ.ดร.สมพร ใจงาม">ผศ.ดร.สมพร ใจงาม</option>
+                              <option value="อ.ดร.สมศักดิ์ ใจดี">อ.ดร.สมศักดิ์ ใจดี</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                          <div class="mb-3">
+                            <label for="editCommitteeMember1" class="form-label fw-bold">กรรมการคนที่ 1:</label>
+                            <select class="form-select" id="editCommitteeMember1">
+                              <option value="">เลือกกรรมการคนที่ 1</option>
+                              <option value="ผศ.ดร.สมศรี สุขใส">ผศ.ดร.สมศรี สุขใส</option>
+                              <option value="อ.ดร.วิชัย ใจงาม" selected>อ.ดร.วิชัย ใจงาม</option>
+                              <option value="รศ.ดร.สมบูรณ์ ใจดี">รศ.ดร.สมบูรณ์ ใจดี</option>
+                              <option value="ผศ.ดร.สมพร ใจงาม">ผศ.ดร.สมพร ใจงาม</option>
+                              <option value="อ.ดร.สมศักดิ์ ใจดี">อ.ดร.สมศักดิ์ ใจดี</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                          <div class="mb-3">
+                            <label for="editCommitteeMember2" class="form-label fw-bold">กรรมการคนที่ 2:</label>
+                            <select class="form-select" id="editCommitteeMember2">
+                              <option value="">เลือกกรรมการคนที่ 2</option>
+                              <option value="ผศ.ดร.สมศรี สุขใส">ผศ.ดร.สมศรี สุขใส</option>
+                              <option value="อ.ดร.วิชัย ใจงาม">อ.ดร.วิชัย ใจงาม</option>
+                              <option value="รศ.ดร.สมบูรณ์ ใจดี" selected>รศ.ดร.สมบูรณ์ ใจดี</option>
+                              <option value="ผศ.ดร.สมพร ใจงาม">ผศ.ดร.สมพร ใจงาม</option>
+                              <option value="อ.ดร.สมศักดิ์ ใจดี">อ.ดร.สมศักดิ์ ใจดี</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                          <div class="mb-3">
+                            <label for="editCommitteeMember2" class="form-label fw-bold">กรรมการคนที่ 3:</label>
+                            <select class="form-select" id="editCommitteeMember2">
+                              <option value="">เลือกกรรมการคนที่ 3</option>
+                              <option value="ผศ.ดร.สมศรี สุขใส">ผศ.ดร.สมศรี สุขใส</option>
+                              <option value="อ.ดร.วิชัย ใจงาม">อ.ดร.วิชัย ใจงาม</option>
+                              <option value="รศ.ดร.สมบูรณ์ ใจดี" selected>รศ.ดร.สมบูรณ์ ใจดี</option>
+                              <option value="ผศ.ดร.สมพร ใจงาม">ผศ.ดร.สมพร ใจงาม</option>
+                              <option value="อ.ดร.สมศักดิ์ ใจดี">อ.ดร.สมศักดิ์ ใจดี</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <div class="d-flex justify-content-between w-100">
+              <div>
+                <p class="fw-bold" style="display: inline;">ดำเนินการยื่นจบโปรเจค: </p>
+                <button type="button" class="btn btn-info me-2" onclick="submitGraduation()">
+                  <i class="fas fa-graduation-cap me-2"></i>ตรวจสอบ/อนุมัติจบ:
+                </button>
+              </div>
+              <div>
+                <button type="button" class="btn btn-success" onclick="submitProject()">บันทึกข้อมูล</button>
+                <button type="button" class="btn btn-danger me-2" data-bs-dismiss="modal">ยกเลิก</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <script src="../js/script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <script>
+    // Password toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const togglePassword = document.getElementById('togglePassword');
+      const passwordInput = document.getElementById('password');
+      
+      if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', function() {
+          const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput.setAttribute('type', type);
+          
+          // Toggle eye icon
+          const icon = this.querySelector('i');
+          if (type === 'text') {
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+          } else {
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+          }
+        });
+      }
+    });
+
+    // Project Detail Modal Functions
+    function openProjectDetail(projectId) {
+      console.log('=== openProjectDetail called ===');
+      console.log('Project ID:', projectId);
+      console.log('Bootstrap available:', typeof bootstrap);
+      console.log('Modal class available:', typeof bootstrap?.Modal);
+      
+      // Load project data (mock data for now)
+      const projectData = {
+        'IT-2024-001': {
+          name: 'ระบบจัดการข้อมูลโครงการพิเศษ',
+          code: 'IT-2024-001',
+          description: 'ระบบจัดการข้อมูลโครงการพิเศษสำหรับภาควิชาเทคโนโลยีสารสนเทศ',
+          technology: 'HTML, CSS, JavaScript, PHP, MySQL',
+          members: [
+            { name: 'นางสาวพลอยแพรว ทวิรสกุล', id: '65010001' },
+            { name: 'นางสาวเพชรพราว ทวิรสกุล', id: '65010002' }
+          ],
+          advisor: 'ผศ.ดร.สมศรี สุขใส',
+          status: 'เสร็จสิ้น',
+          topicExamDate: '15 มิถุนายน 2567',
+          projectExamDate: '15 สิงหาคม 2567',
+          examRoom: 'ห้อง 201 อาคาร 2',
+          committee: 'ผศ.ดร.สมศรี สุขใส (ประธาน)\nอ.ดร.วิชัย ใจงาม (กรรมการ)'
+        },
+        'IT-2024-002': {
+          name: 'แอปพลิเคชันจัดการงาน',
+          code: 'IT-2024-002',
+          description: 'แอปพลิเคชันสำหรับจัดการงานและตารางเวลา',
+          technology: 'React Native, Node.js, MongoDB',
+          members: [
+            { name: 'นางสาวสมหญิง รักดี', id: '65010002' }
+          ],
+          advisor: 'อ.ดร.วิชัย ใจงาม',
+          status: 'รอการตรวจสอบ',
+          topicExamDate: '20 มิถุนายน 2567',
+          projectExamDate: '20 สิงหาคม 2567',
+          examRoom: 'ห้อง 202 อาคาร 2',
+          committee: 'อ.ดร.วิชัย ใจงาม (ประธาน)\nผศ.ดร.สมศรี สุขใส (กรรมการ)'
+        },
+        'IT-2024-003': {
+          name: 'ระบบ AI สำหรับการวินิจฉัยโรค',
+          code: 'IT-2024-003',
+          description: 'ระบบปัญญาประดิษฐ์สำหรับช่วยวินิจฉัยโรคเบื้องต้น',
+          technology: 'Python, TensorFlow, OpenCV',
+          members: [
+            { name: 'นายวิชัย เก่งดี', id: '65010003' }
+          ],
+          advisor: 'รศ.ดร.สมบูรณ์ ใจดี',
+          status: 'ส่งแล้ว',
+          topicExamDate: '25 มิถุนายน 2567',
+          projectExamDate: '25 สิงหาคม 2567',
+          examRoom: 'ห้อง 203 อาคาร 2',
+          committee: 'รศ.ดร.สมบูรณ์ ใจดี (ประธาน)\nอ.ดร.วิชัย ใจงาม (กรรมการ)'
+        },
+        'IT-2024-004': {
+          name: 'เกม 2D Platformer',
+          code: 'IT-2024-004',
+          description: 'เกมแพลตฟอร์ม 2 มิติสำหรับการพักผ่อน',
+          technology: 'Unity, C#, JavaScript',
+          members: [
+            { name: 'นางสาวสุดา สวยงาม', id: '65010004' }
+          ],
+          advisor: 'ผศ.ดร.สมพร ใจงาม',
+          status: 'ร่าง',
+          topicExamDate: '30 มิถุนายน 2567',
+          projectExamDate: '30 สิงหาคม 2567',
+          examRoom: 'ห้อง 204 อาคาร 2',
+          committee: 'ผศ.ดร.สมพร ใจงาม (ประธาน)\nรศ.ดร.สมบูรณ์ ใจดี (กรรมการ)'
+        },
+        'IT-2024-005': {
+          name: 'ระบบรักษาความปลอดภัยเครือข่าย',
+          code: 'IT-2024-005',
+          description: 'ระบบตรวจจับและป้องกันภัยคุกคามทางไซเบอร์',
+          technology: 'Python, Wireshark, Snort',
+          members: [
+            { name: 'นายกิตติ เก่งมาก', id: '65010005' }
+          ],
+          advisor: 'อ.ดร.สมศักดิ์ ใจดี',
+          status: 'ปฏิเสธ',
+          topicExamDate: '5 กรกฎาคม 2567',
+          projectExamDate: '5 กันยายน 2567',
+          examRoom: 'ห้อง 205 อาคาร 2',
+          committee: 'อ.ดร.สมศักดิ์ ใจดี (ประธาน)\nผศ.ดร.สมพร ใจงาม (กรรมการ)'
+        }
+      };
+
+      const project = projectData[projectId] || projectData['IT-2024-001'];
+      
+      // Update modal content
+      document.getElementById('detailProjectName').textContent = project.name;
+      document.getElementById('detailProjectCode').textContent = project.code;
+      document.getElementById('detailProjectDesc').textContent = project.description;
+      document.getElementById('detailProjectTech').textContent = project.technology;
+      
+      // Show modal
+      try {
+        const modalElement = document.getElementById('projectDetailModal');
+        console.log('Modal element found:', !!modalElement);
+        
+        if (modalElement) {
+          if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+            console.log('Modal shown successfully');
+          } else {
+            console.error('Bootstrap Modal not available');
+            alert('ระบบ Modal ไม่พร้อมใช้งาน กรุณารีเฟรชหน้าเว็บ');
+          }
+        } else {
+          console.error('Modal element not found');
+          alert('ไม่พบ Modal element');
+        }
+      } catch (error) {
+        console.error('Error showing modal:', error);
+        alert('เกิดข้อผิดพลาดในการเปิด Modal: ' + error.message);
+      }
+    }
+
+    function openProjectEdit(projectId) {
+      console.log('=== openProjectEdit called ===');
+      console.log('Project ID:', projectId);
+      console.log('Bootstrap available:', typeof bootstrap);
+      console.log('Modal class available:', typeof bootstrap?.Modal);
+      
+      // Load project data for editing
+      const projectData = {
+        'IT-2024-001': {
+          name: 'ระบบจัดการข้อมูลโครงการพิเศษ',
+          code: 'IT-2024-001',
+          description: 'ระบบจัดการข้อมูลโครงการพิเศษสำหรับภาควิชาเทคโนโลยีสารสนเทศ',
+          technology: 'HTML, CSS, JavaScript, PHP, MySQL',
+          members: [
+            { name: 'นางสาวพลอยแพรว ทวิรสกุล', id: '65010001' },
+            { name: 'นางสาวเพชรพราว ทวิรสกุล', id: '65010002' }
+          ],
+          advisor: 'ผศ.ดร.สมศรี สุขใส',
+          status: 'completed',
+          topicExamDate: '2024-06-15',
+          projectExamDate: '2024-08-15',
+          examRoom: 'ห้อง 201 อาคาร 2',
+          committee: 'ผศ.ดร.สมศรี สุขใส (ประธานกรรมการ)\nอ.ดร.วิชัย ใจงาม (กรรมการ)\nรศ.ดร.สมบูรณ์ ใจดี (กรรมการ)'
+        },
+        'IT-2024-002': {
+          name: 'แอปพลิเคชันจัดการงาน',
+          code: 'IT-2024-002',
+          description: 'แอปพลิเคชันสำหรับจัดการงานและตารางเวลา',
+          technology: 'React Native, Node.js, MongoDB',
+          members: [
+            { name: 'นางสาวสมหญิง รักดี', id: '65010002' }
+          ],
+          advisor: 'อ.ดร.วิชัย ใจงาม',
+          status: 'submitted',
+          topicExamDate: '2024-06-20',
+          projectExamDate: '2024-08-20',
+          examRoom: 'ห้อง 202 อาคาร 2',
+          committee: 'อ.ดร.วิชัย ใจงาม (ประธานกรรมการ)\nผศ.ดร.สมศรี สุขใส (กรรมการ)'
+        },
+        'IT-2024-003': {
+          name: 'ระบบ AI สำหรับการวินิจฉัยโรค',
+          code: 'IT-2024-003',
+          description: 'ระบบปัญญาประดิษฐ์สำหรับช่วยวินิจฉัยโรคเบื้องต้น',
+          technology: 'Python, TensorFlow, OpenCV',
+          members: [
+            { name: 'นายวิชัย เก่งดี', id: '65010003' }
+          ],
+          advisor: 'รศ.ดร.สมบูรณ์ ใจดี',
+          status: 'submitted',
+          topicExamDate: '2024-06-25',
+          projectExamDate: '2024-08-25',
+          examRoom: 'ห้อง 203 อาคาร 2',
+          committee: 'รศ.ดร.สมบูรณ์ ใจดี (ประธานกรรมการ)\nอ.ดร.วิชัย ใจงาม (กรรมการ)'
+        },
+        'IT-2024-004': {
+          name: 'เกม 2D Platformer',
+          code: 'IT-2024-004',
+          description: 'เกมแพลตฟอร์ม 2 มิติสำหรับการพักผ่อน',
+          technology: 'Unity, C#, JavaScript',
+          members: [
+            { name: 'นางสาวสุดา สวยงาม', id: '65010004' }
+          ],
+          advisor: 'ผศ.ดร.สมพร ใจงาม',
+          status: 'draft',
+          topicExamDate: '2024-06-30',
+          projectExamDate: '2024-08-30',
+          examRoom: 'ห้อง 204 อาคาร 2',
+          committee: 'ผศ.ดร.สมพร ใจงาม (ประธานกรรมการ)\nรศ.ดร.สมบูรณ์ ใจดี (กรรมการ)'
+        },
+        'IT-2024-005': {
+          name: 'ระบบรักษาความปลอดภัยเครือข่าย',
+          code: 'IT-2024-005',
+          description: 'ระบบตรวจจับและป้องกันภัยคุกคามทางไซเบอร์',
+          technology: 'Python, Wireshark, Snort',
+          members: [
+            { name: 'นายกิตติ เก่งมาก', id: '65010005' }
+          ],
+          advisor: 'อ.ดร.สมศักดิ์ ใจดี',
+          status: 'rejected',
+          topicExamDate: '2024-07-05',
+          projectExamDate: '2024-09-05',
+          examRoom: 'ห้อง 205 อาคาร 2',
+          committee: 'อ.ดร.สมศักดิ์ ใจดี (ประธานกรรมการ)\nผศ.ดร.สมพร ใจงาม (กรรมการ)'
+        }
+      };
+
+      const project = projectData[projectId] || projectData['IT-2024-001'];
+      
+      // Update form fields with error checking
+      try {
+        document.getElementById('editProjectName').textContent = project.name;
+        document.getElementById('editProjectCode').textContent = project.code;
+        document.getElementById('editProjectDesc').textContent = project.description;
+        document.getElementById('editProjectTech').textContent = project.technology;
+        document.getElementById('editAdvisor').textContent = project.advisor;
+        document.getElementById('editTopicExamDate').value = project.topicExamDate;
+        document.getElementById('editProjectExamDate').value = project.projectExamDate;
+        document.getElementById('editExamRoom').value = project.examRoom;
+        document.getElementById('editProjectStatus').value = project.status;
+        // Update committee dropdowns
+        const committeeParts = project.committee.split('\n');
+        if (committeeParts.length >= 3) {
+          document.getElementById('editCommitteeChairman').value = committeeParts[0].replace(' (ประธานกรรมการ)', '');
+          document.getElementById('editCommitteeMember1').value = committeeParts[1].replace(' (กรรมการ)', '');
+          document.getElementById('editCommitteeMember2').value = committeeParts[2].replace(' (กรรมการ)', '');
+        }
+        
+        // Show modal
+        try {
+          const modalElement = document.getElementById('projectEditModal');
+          console.log('Edit modal element found:', !!modalElement);
+          
+          if (modalElement) {
+            if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+              const modal = new bootstrap.Modal(modalElement);
+              modal.show();
+              console.log('Edit modal shown successfully');
+            } else {
+              console.error('Bootstrap Modal not available');
+              alert('ระบบ Modal ไม่พร้อมใช้งาน กรุณารีเฟรชหน้าเว็บ');
+            }
+          } else {
+            console.error('Edit modal element not found');
+            alert('ไม่พบ Edit Modal element');
+          }
+        } catch (modalError) {
+          console.error('Error showing edit modal:', modalError);
+          alert('เกิดข้อผิดพลาดในการเปิด Edit Modal: ' + modalError.message);
+        }
+      } catch (error) {
+        console.error('Error updating form fields:', error);
+        alert('เกิดข้อผิดพลาดในการโหลดข้อมูล กรุณาลองใหม่อีกครั้ง');
+      }
+    }
+
+    function submitProject() {
+      // Get form data
+      const chairman = document.getElementById('editCommitteeChairman').value;
+      const member1 = document.getElementById('editCommitteeMember1').value;
+      const member2 = document.getElementById('editCommitteeMember2').value;
+      const committeeNote = document.getElementById('editCommitteeNote').value;
+      
+      // Build committee text
+      let committeeText = '';
+      if (chairman) committeeText += chairman + ' (ประธานกรรมการ)';
+      if (member1) committeeText += '\n' + member1 + ' (กรรมการ)';
+      if (member2) committeeText += '\n' + member2 + ' (กรรมการ)';
+      if (committeeNote) committeeText += '\nหมายเหตุ: ' + committeeNote;
+      
+      const formData = {
+        name: document.getElementById('editProjectName').textContent,
+        code: document.getElementById('editProjectCode').textContent,
+        description: document.getElementById('editProjectDesc').textContent,
+        technology: document.getElementById('editProjectTech').textContent,
+        advisor: document.getElementById('editAdvisor').textContent,
+        topicExamDate: document.getElementById('editTopicExamDate').value,
+        projectExamDate: document.getElementById('editProjectExamDate').value,
+        examRoom: document.getElementById('editExamRoom').value,
+        status: document.getElementById('editProjectStatus').value,
+        committee: committeeText,
+        committeeChairman: chairman,
+        committeeMember1: member1,
+        committeeMember2: member2,
+        committeeNote: committeeNote
+      };
+
+      // Validate form
+      if (!formData.name || !formData.description) {
+        alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน');
+        return;
+      }
+      
+      // Validate committee selection
+      if (!chairman) {
+        alert('กรุณาเลือกประธานกรรมการ');
+        return;
+      }
+      
+      // Check for duplicate committee members
+      const committeeMembers = [chairman, member1, member2].filter(member => member !== '');
+      const uniqueMembers = [...new Set(committeeMembers)];
+      if (committeeMembers.length !== uniqueMembers.length) {
+        alert('กรรมการไม่สามารถซ้ำกันได้ กรุณาเลือกกรรมการที่แตกต่างกัน');
+        return;
+      }
+
+      // Show loading state
+      const submitBtn = event.target;
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>กำลังบันทึก...';
+      submitBtn.disabled = true;
+
+      // Simulate API call
+      setTimeout(() => {
+        console.log('Project data saved:', formData);
+        
+        // Show success message
+        alert('บันทึกข้อมูลเรียบร้อยแล้ว');
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('projectEditModal'));
+        modal.hide();
+        
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Here you would typically update the table with new data
+        // or refresh the page
+        
+      }, 1500);
+    }
+
+    // Handle form validation
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('=== DOM Content Loaded ===');
+      
+      // Check Bootstrap availability
+      console.log('Bootstrap available:', typeof bootstrap);
+      console.log('Modal class available:', typeof bootstrap?.Modal);
+      
+      // Test if functions are available
+      console.log('openProjectDetail function available:', typeof openProjectDetail);
+      console.log('openProjectEdit function available:', typeof openProjectEdit);
+      
+      // Check modal elements
+      const detailModal = document.getElementById('projectDetailModal');
+      const editModal = document.getElementById('projectEditModal');
+      console.log('Detail modal element found:', !!detailModal);
+      console.log('Edit modal element found:', !!editModal);
+      
+      const form = document.getElementById('projectEditForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          submitProject();
+        });
+      }
+      
+      // Test button clicks
+      const testButtons = document.querySelectorAll('[onclick*="openProjectDetail"], [onclick*="openProjectEdit"]');
+      console.log('Found buttons with onclick:', testButtons.length);
+      
+      // Add click event listeners as backup
+      testButtons.forEach((button, index) => {
+        console.log(`Button ${index}:`, button.onclick);
+        button.addEventListener('click', function(e) {
+          console.log('Button clicked:', this.onclick);
+          // Let the onclick handler run first
+        });
+      });
+      
+      // Test if we can create a modal instance
+      if (detailModal && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+        try {
+          const testModal = new bootstrap.Modal(detailModal, { show: false });
+          console.log('✅ Bootstrap Modal instance created successfully');
+        } catch (error) {
+          console.error('❌ Error creating Bootstrap Modal instance:', error);
+        }
+      }
+      
+      // Add event listeners for committee dropdowns to prevent duplicates
+      const chairmanSelect = document.getElementById('editCommitteeChairman');
+      const member1Select = document.getElementById('editCommitteeMember1');
+      const member2Select = document.getElementById('editCommitteeMember2');
+      
+      if (chairmanSelect && member1Select && member2Select) {
+        chairmanSelect.addEventListener('change', function() {
+          updateCommitteeOptions('chairman');
+        });
+        
+        member1Select.addEventListener('change', function() {
+          updateCommitteeOptions('member1');
+        });
+        
+        member2Select.addEventListener('change', function() {
+          updateCommitteeOptions('member2');
+        });
+      }
+    });
+    
+    // Function to update committee dropdown options to prevent duplicates
+    function updateCommitteeOptions(changedSelect) {
+      const chairman = document.getElementById('editCommitteeChairman');
+      const member1 = document.getElementById('editCommitteeMember1');
+      const member2 = document.getElementById('editCommitteeMember2');
+      
+      const allOptions = [
+        'ผศ.ดร.สมศรี สุขใส',
+        'อ.ดร.วิชัย ใจงาม',
+        'รศ.ดร.สมบูรณ์ ใจดี',
+        'ผศ.ดร.สมพร ใจงาม',
+        'อ.ดร.สมศักดิ์ ใจดี'
+      ];
+      
+      const selectedValues = [
+        chairman.value,
+        member1.value,
+        member2.value
+      ];
+      
+      // Update chairman options
+      if (changedSelect !== 'chairman') {
+        updateSelectOptions(chairman, allOptions, selectedValues, 'chairman');
+      }
+      
+      // Update member1 options
+      if (changedSelect !== 'member1') {
+        updateSelectOptions(member1, allOptions, selectedValues, 'member1');
+      }
+      
+      // Update member2 options
+      if (changedSelect !== 'member2') {
+        updateSelectOptions(member2, allOptions, selectedValues, 'member2');
+      }
+    }
+    
+    function updateSelectOptions(selectElement, allOptions, selectedValues, currentRole) {
+      const currentValue = selectElement.value;
+      
+      // Clear existing options except the first empty option
+      selectElement.innerHTML = '<option value="">เลือก' + 
+        (currentRole === 'chairman' ? 'ประธานกรรมการ' : 
+         currentRole === 'member1' ? 'กรรมการคนที่ 1' : 'กรรมการคนที่ 2') + '</option>';
+      
+      // Add available options
+      allOptions.forEach(option => {
+        // Check if this option is not selected in other dropdowns
+        const isSelected = selectedValues.includes(option) && option !== currentValue;
+        
+        if (!isSelected || option === currentValue) {
+          const optionElement = document.createElement('option');
+          optionElement.value = option;
+          optionElement.textContent = option;
+          if (option === currentValue) {
+            optionElement.selected = true;
+          }
+          selectElement.appendChild(optionElement);
+        }
+      });
+    }
+
+    // Graduation submission function
+    function submitGraduation() {
+      const projectCode = document.getElementById('editProjectCode').textContent;
+      const projectName = document.getElementById('editProjectName').textContent;
+      
+      // Confirm graduation submission
+      if (confirm(`คุณต้องการยื่นจบโปรเจค "${projectName}" (${projectCode}) หรือไม่?`)) {
+        // Show loading state
+        const submitBtn = event.target;
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>กำลังยื่นจบ...';
+        submitBtn.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          console.log('Graduation submitted for:', projectCode);
+          
+          // Show success message
+          alert('ยื่นจบโปรเจคเรียบร้อยแล้ว! รอการตรวจสอบจากอาจารย์ที่ปรึกษา');
+          
+          // Reset button
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          
+          // Update status to submitted
+          document.getElementById('editProjectStatus').value = 'submitted';
+          
+        }, 2000);
+      }
+    }
+
+    // Graduation approval function
+    function approveGraduation() {
+      const projectCode = document.getElementById('editProjectCode').textContent;
+      const projectName = document.getElementById('editProjectName').textContent;
+      
+      // Show approval dialog
+      const approvalChoice = confirm(`คุณต้องการอนุมัติจบโปรเจค "${projectName}" (${projectCode}) หรือไม่?\n\nกด OK เพื่ออนุมัติ\nกด Cancel เพื่อปฏิเสธ`);
+      
+      if (approvalChoice !== null) { // User made a choice
+        const action = approvalChoice ? 'อนุมัติ' : 'ปฏิเสธ';
+        
+        // Show loading state
+        const approveBtn = event.target;
+        const originalText = approveBtn.innerHTML;
+        approveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>กำลังดำเนินการ...';
+        approveBtn.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          console.log(`Graduation ${action} for:`, projectCode);
+          
+          // Show success message
+          alert(`${action}จบโปรเจคเรียบร้อยแล้ว!`);
+          
+          // Reset button
+          approveBtn.innerHTML = originalText;
+          approveBtn.disabled = false;
+          
+          // Update status based on approval
+          if (approvalChoice) {
+            document.getElementById('editProjectStatus').value = 'completed';
+          } else {
+            document.getElementById('editProjectStatus').value = 'rejected';
+          }
+          
+        }, 1500);
+      }
+    }
+  </script>
+  </body>
+  </html>

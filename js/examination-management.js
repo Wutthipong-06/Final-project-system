@@ -569,6 +569,241 @@ function goBack() {
     window.history.back();
 }
 
+// PDF Viewer Function
+function viewPDF(documentType) {
+    // Mock PDF files for demonstration
+    const pdfFiles = {
+        'project-book': {
+            filename: 'เล่มโปรเจค_ฉบับร่าง.pdf',
+            url: '#', // In real implementation, this would be the actual PDF URL
+            description: 'เล่มโปรเจคฉบับร่างสำหรับการสอบความคืบหน้า'
+        },
+        'presentation': {
+            filename: 'Presentation_สอบความคืบหน้า.pdf',
+            url: '#', // In real implementation, this would be the actual PDF URL
+            description: 'ไฟล์นำเสนอสำหรับการสอบความคืบหน้า'
+        }
+    };
+
+    const pdfInfo = pdfFiles[documentType];
+    if (!pdfInfo) {
+        alert('ไม่พบไฟล์ที่ต้องการ');
+        return;
+    }
+
+    // Create PDF viewer modal
+    const modalHtml = `
+        <div class="modal fade" id="pdfViewerModal" tabindex="-1" aria-labelledby="pdfViewerModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="pdfViewerModalLabel">
+                            <i class="fa-solid fa-file-pdf me-2 text-danger"></i>
+                            ${pdfInfo.filename}
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div class="pdf-viewer-container">
+                            <div class="pdf-placeholder">
+                                <div class="pdf-icon">
+                                    <i class="fa-solid fa-file-pdf fa-5x text-danger"></i>
+                                </div>
+                                <h4 class="mt-3 mb-2">${pdfInfo.filename}</h4>
+                                <p class="text-muted mb-4">${pdfInfo.description}</p>
+                                <div class="pdf-actions">
+                                    <button class="btn btn-primary me-2" onclick="downloadPDF('${documentType}')">
+                                        <i class="fa-solid fa-download me-2"></i>ดาวน์โหลด
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="printPDF('${documentType}')">
+                                        <i class="fa-solid fa-print me-2"></i>พิมพ์
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Remove existing modal if any
+    const existingModal = document.getElementById('pdfViewerModal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+
+    // Add modal to body
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('pdfViewerModal'));
+    modal.show();
+
+    // Remove modal from DOM when hidden
+    document.getElementById('pdfViewerModal').addEventListener('hidden.bs.modal', function() {
+        this.remove();
+    });
+}
+
+function downloadPDF(documentType) {
+    // Mock download functionality
+    const pdfFiles = {
+        'project-book': 'เล่มโปรเจค_ฉบับร่าง.pdf',
+        'presentation': 'Presentation_สอบความคืบหน้า.pdf'
+    };
+    
+    const filename = pdfFiles[documentType];
+    alert(`กำลังดาวน์โหลดไฟล์: ${filename}\n\nในระบบจริงจะเริ่มดาวน์โหลดไฟล์ PDF`);
+}
+
+function printPDF(documentType) {
+    // Mock print functionality
+    const pdfFiles = {
+        'project-book': 'เล่มโปรเจค_ฉบับร่าง.pdf',
+        'presentation': 'Presentation_สอบความคืบหน้า.pdf'
+    };
+    
+    const filename = pdfFiles[documentType];
+    alert(`กำลังพิมพ์ไฟล์: ${filename}\n\nในระบบจริงจะเปิดหน้าต่างพิมพ์ PDF`);
+}
+
+// Project File Viewer Function
+function viewProjectFile() {
+    const projectFile = {
+        filename: 'เล่มโปรเจค (ฉบับสมบูรณ์) ระบบจัดการข้อมูลโครงงานพิเศษ.pdf',
+        url: '#', // In real implementation, this would be the actual PDF URL
+        description: 'เล่มโปรเจคฉบับสมบูรณ์สำหรับการจบการศึกษา'
+    };
+
+    // Create PDF viewer modal
+    const modalHtml = `
+        <div class="modal fade" id="projectFileModal" tabindex="-1" aria-labelledby="projectFileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="projectFileModalLabel">
+                            <i class="fa-solid fa-file-pdf me-2 text-danger"></i>
+                            ${projectFile.filename}
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div class="pdf-viewer-container">
+                            <div class="pdf-placeholder">
+                                <div class="pdf-icon">
+                                    <i class="fa-solid fa-file-pdf fa-5x text-danger"></i>
+                                </div>
+                                <h4 class="mt-3 mb-2">${projectFile.filename}</h4>
+                                <p class="text-muted mb-4">${projectFile.description}</p>
+                                <div class="pdf-actions">
+                                    <button class="btn btn-primary me-2" onclick="downloadProjectFile()">
+                                        <i class="fa-solid fa-download me-2"></i>ดาวน์โหลด
+                                    </button>
+                                    <button class="btn btn-outline-secondary" onclick="printProjectFile()">
+                                        <i class="fa-solid fa-print me-2"></i>พิมพ์
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Remove existing modal if any
+    const existingModal = document.getElementById('projectFileModal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+
+    // Add modal to body
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('projectFileModal'));
+    modal.show();
+
+    // Remove modal from DOM when hidden
+    document.getElementById('projectFileModal').addEventListener('hidden.bs.modal', function() {
+        this.remove();
+    });
+}
+
+function downloadProjectFile() {
+    alert(`กำลังดาวน์โหลดไฟล์: เล่มโปรเจค (ฉบับสมบูรณ์) ระบบจัดการข้อมูลโครงงานพิเศษ.pdf\n\nในระบบจริงจะเริ่มดาวน์โหลดไฟล์ PDF`);
+}
+
+function printProjectFile() {
+    alert(`กำลังพิมพ์ไฟล์: เล่มโปรเจค (ฉบับสมบูรณ์) ระบบจัดการข้อมูลโครงงานพิเศษ.pdf\n\nในระบบจริงจะเปิดหน้าต่างพิมพ์ PDF`);
+}
+
+// Project Approval Function
+function approveProject(status) {
+    const statusMessages = {
+        'passed': 'ผ่าน',
+        'conditional': 'ผ่านแบบมีแก้ไข',
+        'failed': 'ไม่ผ่าน'
+    };
+
+    const statusClasses = {
+        'passed': 'bg-success',
+        'conditional': 'bg-warning',
+        'failed': 'bg-danger'
+    };
+
+    if (confirm(`คุณแน่ใจหรือไม่ที่จะ${statusMessages[status]}โครงงานจบ?`)) {
+        // Mock approval process
+        alert(`บันทึกผลการ${statusMessages[status]}โครงงานจบเรียบร้อยแล้ว\n\nระบบจะส่งการแจ้งเตือนไปยังนักศึกษาและคณะกรรมการ`);
+        
+        // Update status badge
+        const statusBadge = document.querySelector('.badge.bg-success');
+        if (statusBadge) {
+            statusBadge.className = `badge ${statusClasses[status]}`;
+            statusBadge.innerHTML = `<i class="fa-solid fa-check me-1"></i>${statusMessages[status]}`;
+        }
+
+        // Disable approval buttons after approval
+        const approvalButtons = document.querySelectorAll('.approval-buttons .btn');
+        approvalButtons.forEach(btn => {
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+        });
+    }
+}
+
+// Approval Confirmation Function
+function confirmApproval() {
+    const signature = document.getElementById('advisorSignature').value.trim();
+    
+    if (!signature) {
+        alert('กรุณาลงชื่ออาจารย์ที่ปรึกษาก่อนยืนยัน');
+        document.getElementById('advisorSignature').focus();
+        return;
+    }
+
+    if (confirm(`คุณแน่ใจหรือไม่ที่จะยืนยันการอนุมัติโครงงานจบ?\n\nลายเซ็น: ${signature}`)) {
+        // Mock approval process
+        alert('ยืนยันการอนุมัติโครงงานจบเรียบร้อยแล้ว\n\nระบบจะส่งการแจ้งเตือนไปยังนักศึกษาและคณะกรรมการ');
+        
+        // Reset form
+        document.getElementById('advisorSignature').value = '';
+        
+        // Update status badge
+        const statusBadge = document.querySelector('.badge.bg-success');
+        if (statusBadge) {
+            statusBadge.innerHTML = '<i class="fa-solid fa-check me-1"></i>อนุมัติแล้ว';
+        }
+    }
+}
+
 // Initialize examination manager when page loads
 let examinationManager;
 document.addEventListener('DOMContentLoaded', function() {

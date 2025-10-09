@@ -221,9 +221,6 @@ class ProgressTracker {
                                 </div>
                                 <p class="mb-0 small">${progress.advisorComment}</p>
                                 <div class="mt-2">
-                                    <button class="btn btn-outline-primary btn-sm" onclick="openCommentModal(${progress.id}, 'advisor')">
-                                        <i class="fa-solid fa-comment me-1"></i>แก้ไข
-                                    </button>
                                 </div>
                             </div>
                             
@@ -236,10 +233,6 @@ class ProgressTracker {
                                     <span class="badge ${approvalConfig.badgeClass}">${approvalConfig.label}</span>
                                 </div>
                                 <p class="mb-0 small">${progress.instructorComment || 'ยังไม่มีความคิดเห็น'}</p>
-                                <div class="mt-2">
-                                    <button class="btn btn-outline-success btn-sm" onclick="openCommentModal(${progress.id}, 'instructor')">
-                                        <i class="fa-solid fa-comment me-1"></i>${progress.instructorComment ? 'แก้ไข' : 'เพิ่ม'}</button>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -247,14 +240,6 @@ class ProgressTracker {
                 
                 <div class="row mt-3">
                     <div class="col-12">
-                        <div class="d-flex gap-2">
-                            <button class="btn btn-outline-primary btn-sm" onclick="editProgress(${progress.id})">
-                                <i class="fa-solid fa-edit me-1"></i>แก้ไข
-                            </button>
-                            <button class="btn btn-outline-danger btn-sm" onclick="deleteProgress(${progress.id})">
-                                <i class="fa-solid fa-trash me-1"></i>ลบ
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>

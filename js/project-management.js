@@ -2,7 +2,6 @@
 class ProjectManager {
     constructor() {
         this.projects = [];
-        this.currentFilter = '';
         this.init();
     }
 
@@ -10,7 +9,6 @@ class ProjectManager {
         this.loadSampleData();
         this.setupEventListeners();
         this.renderProjects();
-        this.updateStatusCounts();
     }
 
     loadSampleData() {
@@ -32,7 +30,7 @@ class ProjectManager {
                 startDate: '2024-08-01',
                 endDate: '2025-04-30',
                 status: 'in_progress',
-                progress: 100,
+                progress: 75,
                 createdAt: '2024-07-15',
                 topicExamDate: '',
                 topicExamResult: '',
@@ -52,24 +50,6 @@ class ProjectManager {
     }
 
     setupEventListeners() {
-        // Search functionality
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            this.filterProjects();
-        });
-
-        // Filter dropdowns
-        document.getElementById('statusFilter').addEventListener('change', (e) => {
-            this.filterProjects();
-        });
-
-        document.getElementById('typeFilter').addEventListener('change', (e) => {
-            this.filterProjects();
-        });
-
-        document.getElementById('yearFilter').addEventListener('change', (e) => {
-            this.filterProjects();
-        });
-
         // Project type change handler
         document.getElementById('projectType').addEventListener('change', (e) => {
             const organizationSection = document.getElementById('organizationSection');
@@ -83,61 +63,6 @@ class ProjectManager {
         });
     }
 
-    filterProjects() {
-        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-        const statusFilter = document.getElementById('statusFilter').value;
-        const typeFilter = document.getElementById('typeFilter').value;
-        const yearFilter = document.getElementById('yearFilter').value;
-
-        let filteredProjects = this.projects.filter(project => {
-            const matchesSearch = !searchTerm || 
-                project.titleThai.toLowerCase().includes(searchTerm) ||
-                project.titleEnglish.toLowerCase().includes(searchTerm) ||
-                project.students.some(student => 
-                    student.name.toLowerCase().includes(searchTerm) ||
-                    student.id.includes(searchTerm)
-                );
-
-            const matchesStatus = !statusFilter || project.status === statusFilter;
-            const matchesType = !typeFilter || project.type === typeFilter;
-            const matchesYear = !yearFilter || project.academicYear === yearFilter;
-
-            return matchesSearch && matchesStatus && matchesType && matchesYear;
-        });
-
-        this.renderProjects(filteredProjects);
-    }
-
-    filterByStatus(status) {
-        this.currentFilter = status;
-        
-        // Update active button
-        document.querySelectorAll('.btn-outline-primary, .btn-outline-warning, .btn-outline-info, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        event.target.classList.add('active');
-
-        // Update status filter dropdown
-        document.getElementById('statusFilter').value = status;
-        
-        this.filterProjects();
-    }
-
-    clearFilters() {
-        document.getElementById('searchInput').value = '';
-        document.getElementById('statusFilter').value = '';
-        document.getElementById('typeFilter').value = '';
-        document.getElementById('yearFilter').value = '';
-        
-        // Reset active button
-        document.querySelectorAll('.btn-outline-primary, .btn-outline-warning, .btn-outline-info, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        document.querySelector('.btn-outline-primary').classList.add('active');
-        
-        this.currentFilter = '';
-        this.renderProjects();
-    }
 
     renderProjects(projectsToRender = null) {
         const projects = projectsToRender || this.projects;
@@ -282,27 +207,6 @@ class ProjectManager {
         return date.toLocaleDateString('th-TH');
     }
 
-    updateStatusCounts() {
-        const counts = {
-            total: this.projects.length,
-            proposed: this.projects.filter(p => p.status === 'proposed').length,
-            approved: this.projects.filter(p => p.status === 'approved').length,
-            topic_exam: this.projects.filter(p => p.status === 'topic_exam').length,
-            topic_passed: this.projects.filter(p => p.status === 'topic_passed').length,
-            in_progress: this.projects.filter(p => p.status === 'in_progress').length,
-            final_exam: this.projects.filter(p => p.status === 'final_exam').length,
-            completed: this.projects.filter(p => p.status === 'completed').length
-        };
-
-        document.getElementById('totalCount').textContent = counts.total;
-        document.getElementById('proposedCount').textContent = counts.proposed;
-        document.getElementById('approvedCount').textContent = counts.approved;
-        document.getElementById('topicExamCount').textContent = counts.topic_exam;
-        document.getElementById('topicPassedCount').textContent = counts.topic_passed;
-        document.getElementById('inProgressCount').textContent = counts.in_progress;
-        document.getElementById('finalExamCount').textContent = counts.final_exam;
-        document.getElementById('completedCount').textContent = counts.completed;
-    }
 
     viewProject(projectId) {
         const project = this.projects.find(p => p.id === projectId);
@@ -478,7 +382,6 @@ class ProjectManager {
         if (confirm('คุณแน่ใจหรือไม่ที่จะลบโครงงานนี้?')) {
             this.projects = this.projects.filter(p => p.id !== projectId);
             this.renderProjects();
-            this.updateStatusCounts();
         }
     }
 }
@@ -567,7 +470,6 @@ function submitProject() {
     
     // Refresh display
     projectManager.renderProjects();
-    projectManager.updateStatusCounts();
     
     // Close modal and reset form
     bootstrap.Modal.getInstance(document.getElementById('addProjectModal')).hide();
