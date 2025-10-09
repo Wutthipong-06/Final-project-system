@@ -27,8 +27,8 @@
                 </div>
             </div>
             <nav class="side-nav">
-                <a class="side-link active" href="dashboard-admin.html"><span><i class="fa-solid fa-house"></i></span>แดชบอร์ด</a>
-                <a class="side-link" href="student-management.html"><span><i class="fa-regular fa-pen-to-square"></i></span>จัดการนักศึกษา</a>
+                <a class="side-link" href="dashboard-admin.html"><span><i class="fa-solid fa-house"></i></span>แดชบอร์ด</a>
+                <a class="side-link active" href="student-management.html"><span><i class="fa-regular fa-pen-to-square"></i></span>จัดการนักศึกษา</a>
                 <a class="side-link" href="statistics.html"><span><i class="fa-solid fa-chart-simple"></i></span>สถิติ</a>
                 <a class="side-link" href="settings.html"><span><i class="fa-solid fa-gear"></i></span>การตั้งค่า</a>
             </nav>
@@ -66,14 +66,16 @@
                 <div class="container-fluid px-0">
                     <!-- Header Section -->
                     <div class="row align-items-center mb-4">
-                        <div class="col">
+                        <div class="col-lg-8 col-md-7 col-12">
                             <h2 class="fw-bold mb-1">จัดการนักศึกษา</h2>
                             <div class="text-muted">ระบบจัดการข้อมูลนักศึกษาที่ลงทะเบียนโครงงานพิเศษและสหกิจศึกษา</div>
                         </div>
-                        <div class="col-auto">
-                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">
-                                <i class="fa-solid fa-plus me-2"></i>เพิ่มนักศึกษา
-                            </button>
+                        <div class="col-lg-4 col-md-5 col-12 mt-md-0 mt-3">
+                            <div class="d-flex justify-content-md-end">
+                                <button class="btn btn-primary w-100 w-md-auto" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                                    <i class="fa-solid fa-plus me-2"></i>เพิ่มนักศึกษา
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -83,20 +85,23 @@
                             <div class="card shadow-sm">
                                 <div class="card-body">
                                     <div class="row g-3">
-                                        <div class="col-md-3">
+                                        <div class="col-lg-3 col-md-6 col-12">
                                             <div class="input-group">
                                                 <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
                                                 <input type="text" class="form-control" placeholder="ค้นหานักศึกษา (รหัส, ชื่อ, สาขา)..." id="searchInput">
                                             </div>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div class="col-lg-2 col-md-3 col-6">
                                             <select class="form-select" id="majorFilter">
                                                 <option value="">สาขาทั้งหมด</option>
                                                 <option value="IT">เทคโนโลยีสารสนเทศ (IT)</option>
-                                                <option value="ITI">เทคโนโลยีสารสนเทศและนวัตกรรม (ITI)</option>
+                                                <option value="ITI">เทคโนโลยีสารสนเทศ เทียบโอน (ITT)</option>
+                                                <option value="ITI">เทคโนโลยีสารสนเทศ ต่อเนื่อง (ITI)</option>
+                                                <option value="INE">วิศวสารสนเทศและเครือข่าย (INE)</option>
+                                                <option value="INET">วิศวสารสนเทศและเครือข่าย เทียบโอน (INET)</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div class="col-lg-2 col-md-3 col-6">
                                             <select class="form-select" id="yearFilter">
                                                 <option value="">ชั้นปีทั้งหมด</option>
                                                 <option value="1">ชั้นปีที่ 1</option>
@@ -105,7 +110,7 @@
                                                 <option value="4">ชั้นปีที่ 4</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div class="col-lg-2 col-md-3 col-6">
                                             <select class="form-select" id="statusFilter">
                                                 <option value="">สถานะทั้งหมด</option>
                                                 <option value="active">กำลังศึกษา</option>
@@ -113,7 +118,7 @@
                                                 <option value="suspended">พักการศึกษา</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div class="col-lg-2 col-md-3 col-6">
                                             <select class="form-select" id="projectStatusFilter">
                                                 <option value="">สถานะโครงงานทั้งหมด</option>
                                                 <option value="no_project">ยังไม่มีโครงงาน</option>
@@ -121,9 +126,11 @@
                                                 <option value="completed">จบโครงงานแล้ว</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-1">
+                                        <div class="col-lg-1 col-md-12 col-12">
                                             <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
-                                                <i class="fa-solid fa-refresh"></i>
+                                                <i class="fa-solid fa-refresh me-1 d-lg-none"></i>
+                                                <span class="d-none d-lg-inline">รีเซ็ต</span>
+                                                <span class="d-lg-none">รีเซ็ตฟิลเตอร์</span>
                                             </button>
                                         </div>
                                     </div>
@@ -133,36 +140,36 @@
                     </div>
 
                     <!-- Statistics Cards -->
-                    <div class="row mb-4">
-                        <div class="col-md-3">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <h5 class="card-title text-primary" id="totalStudents">0</h5>
-                                    <p class="card-text">นักศึกษาทั้งหมด</p>
+                    <div class="row mb-4 g-3">
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card text-center h-100">
+                                <div class="card-body d-flex flex-column justify-content-center">
+                                    <h5 class="card-title text-primary mb-2" id="totalStudents">0</h5>
+                                    <p class="card-text mb-0">นักศึกษาทั้งหมด</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <h5 class="card-title text-success" id="activeStudents">0</h5>
-                                    <p class="card-text">กำลังศึกษา</p>
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card text-center h-100">
+                                <div class="card-body d-flex flex-column justify-content-center">
+                                    <h5 class="card-title text-success mb-2" id="activeStudents">0</h5>
+                                    <p class="card-text mb-0">กำลังศึกษา</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <h5 class="card-title text-info" id="studentsWithProjects">0</h5>
-                                    <p class="card-text">มีโครงงาน</p>
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card text-center h-100">
+                                <div class="card-body d-flex flex-column justify-content-center">
+                                    <h5 class="card-title text-info mb-2" id="studentsWithProjects">0</h5>
+                                    <p class="card-text mb-0">มีโครงงาน</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <h5 class="card-title text-warning" id="graduatedStudents">0</h5>
-                                    <p class="card-text">จบการศึกษา</p>
+                        <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                            <div class="card text-center h-100">
+                                <div class="card-body d-flex flex-column justify-content-center">
+                                    <h5 class="card-title text-warning mb-2" id="graduatedStudents">0</h5>
+                                    <p class="card-text mb-0">จบการศึกษา</p>
                                 </div>
                             </div>
                         </div>
@@ -172,14 +179,14 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="card">
-                                <div class="card-header d-flex justify-content-between align-items-center">
+                                <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
                                     <h6 class="mb-0">รายชื่อนักศึกษา</h6>
-                                    <div class="d-flex gap-2">
+                                    <div class="d-flex gap-2 flex-wrap">
                                         <button class="btn btn-outline-primary btn-sm" onclick="exportStudents()">
-                                            <i class="fa-solid fa-download me-1"></i>ส่งออกข้อมูล
+                                            <i class="fa-solid fa-download me-1"></i><span class="d-none d-sm-inline">ส่งออกข้อมูล</span>
                                         </button>
                                         <button class="btn btn-outline-success btn-sm" onclick="importStudents()">
-                                            <i class="fa-solid fa-upload me-1"></i>นำเข้าข้อมูล
+                                            <i class="fa-solid fa-upload me-1"></i><span class="d-none d-sm-inline">นำเข้าข้อมูล</span>
                                         </button>
                                     </div>
                                 </div>
@@ -188,13 +195,13 @@
                                         <table class="table table-hover" id="studentsTable">
                                             <thead>
                                                 <tr>
-                                                    <th>รหัสนักศึกษา</th>
+                                                    <th class="d-none d-lg-table-cell">รหัสนักศึกษา</th>
                                                     <th>ชื่อ-นามสกุล</th>
-                                                    <th>สาขา</th>
-                                                    <th>ชั้นปี</th>
+                                                    <th class="d-none d-md-table-cell">สาขา</th>
+                                                    <th class="d-none d-md-table-cell">ชั้นปี</th>
                                                     <th>สถานะ</th>
-                                                    <th>โครงงาน</th>
-                                                    <th>อาจารย์ที่ปรึกษา</th>
+                                                    <th class="d-none d-lg-table-cell">โครงงาน</th>
+                                                    <th class="d-none d-xl-table-cell">อาจารย์ที่ปรึกษา</th>
                                                     <th>การดำเนินการ</th>
                                                 </tr>
                                             </thead>

@@ -703,6 +703,76 @@ body { font-family: var(--font); color: var(--dark); background: #fff; }
   margin: 0;
 }
 
+/* ===== Student Management Responsive Styles ===== */
+.text-break {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.table-responsive {
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table th, .table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table td.text-break {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* Student avatar responsive */
+.student-avatar {
+  flex-shrink: 0;
+}
+
+/* Action buttons responsive */
+.btn-sm {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-sm i {
+  font-size: 0.875rem;
+}
+
+/* Modal responsive improvements */
+.modal-xl {
+  max-width: 95%;
+}
+
+@media (max-width: 768px) {
+  .modal-xl {
+    max-width: 100%;
+    margin: 0.5rem;
+  }
+}
+
+/* Filter section responsive */
+.input-group-text {
+  min-width: 45px;
+  justify-content: center;
+}
+
+/* Statistics cards responsive */
+.card-body {
+  padding: 1rem;
+}
+
+@media (max-width: 576px) {
+  .card-body {
+    padding: 0.75rem;
+  }
+}
+
 /* ===== Responsive Design ===== */
 @media (max-width: 1200px) {
   .app { grid-template-columns: 240px 1fr; }

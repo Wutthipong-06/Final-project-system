@@ -18,11 +18,11 @@ class StudentManager {
                 id: 1,
                 studentId: '63070001',
                 title: 'นาย',
-                firstName: 'ธนาคาร',
-                lastName: 'ดีใจ',
-                fullName: 'นาย ธนาคาร ดีใจ',
-                major: 'IT',
-                majorLabel: 'เทคโนโลยีสารสนเทศ (IT)',
+                firstName: 'วุฒิพงศ์',
+                lastName: 'ว่องไว',
+                fullName: 'นาย วุฒิพงศ์ ว่องไว',
+                major: 'INE',
+                majorLabel: 'วิศวสารสนเทศและเครือข่าย (INE)',
                 year: 4,
                 yearLabel: 'ชั้นปีที่ 4',
                 gpa: 3.25,
@@ -41,187 +41,31 @@ class StudentManager {
                 createdAt: '2024-01-15'
             },
             {
-                id: 2,
-                studentId: '63070002',
-                title: 'นางสาว',
-                firstName: 'สุนิสา',
-                lastName: 'วิทยา',
-                fullName: 'นางสาว สุนิสา วิทยา',
-                major: 'IT',
-                majorLabel: 'เทคโนโลยีสารสนเทศ (IT)',
-                year: 4,
-                yearLabel: 'ชั้นปีที่ 4',
-                gpa: 3.45,
-                status: 'active',
-                statusLabel: 'กำลังศึกษา',
-                email: 'sunisa.w@student.kmutnb.ac.th',
-                phone: '082-345-6789',
-                address: '456 ถนนพหลโยธิน กรุงเทพมหานคร 10400',
-                birthDate: '2002-08-22',
-                admissionYear: 2563,
-                notes: 'มีความเชี่ยวชาญด้านการพัฒนาเว็บแอปพลิเคชัน',
-                projectId: 1,
-                projectTitle: 'ระบบจัดการคลังสินค้าอัจฉริยะด้วย IoT และ AI',
-                advisorName: 'อ.ดร.วัชรชัย คงศิริวัฒนา',
-                projectStatus: 'in_progress',
-                createdAt: '2024-01-15'
-            },
-            {
-                id: 3,
-                studentId: '63070003',
+                id: 1,
+                studentId: '63070001',
                 title: 'นาย',
-                firstName: 'ปรีชา',
-                lastName: 'โปรแกรม',
-                fullName: 'นาย ปรีชา โปรแกรม',
-                major: 'ITI',
-                majorLabel: 'เทคโนโลยีสารสนเทศและนวัตกรรม (ITI)',
-                year: 4,
-                yearLabel: 'ชั้นปีที่ 4',
-                gpa: 3.15,
-                status: 'active',
-                statusLabel: 'กำลังศึกษา',
-                email: 'preecha.p@student.kmutnb.ac.th',
-                phone: '083-456-7890',
-                address: '789 ถนนรัชดาภิเษก กรุงเทพมหานคร 10310',
-                birthDate: '2002-03-10',
-                admissionYear: 2563,
-                notes: 'สนใจด้านการพัฒนาแอปมือถือ',
-                projectId: 2,
-                projectTitle: 'แอปพลิเคชันสำหรับการจัดการร้านอาหารออนไลน์',
-                advisorName: 'ผศ.ดร.นิติการ นาคเจือทอง',
-                projectStatus: 'approved',
-                createdAt: '2024-01-20'
-            },
-            {
-                id: 4,
-                studentId: '63070004',
-                title: 'นางสาว',
-                firstName: 'สุดา',
-                lastName: 'อัลกอริทึม',
-                fullName: 'นางสาว สุดา อัลกอริทึม',
-                major: 'IT',
-                majorLabel: 'เทคโนโลยีสารสนเทศ (IT)',
-                year: 4,
-                yearLabel: 'ชั้นปีที่ 4',
-                gpa: 3.65,
-                status: 'active',
-                statusLabel: 'กำลังศึกษา',
-                email: 'suda.a@student.kmutnb.ac.th',
-                phone: '084-567-8901',
-                address: '321 ถนนวิภาวดีรังสิต กรุงเทพมหานคร 10200',
-                birthDate: '2002-11-05',
-                admissionYear: 2563,
-                notes: 'มีความเชี่ยวชาญด้าน Data Science และ Machine Learning',
-                projectId: 3,
-                projectTitle: 'ระบบวิเคราะห์ข้อมูลการขายด้วย Machine Learning',
-                advisorName: 'ผศ.สมชัย เชียงพงศ์พันธุ์',
-                projectStatus: 'proposed',
-                createdAt: '2024-08-30'
-            },
-            {
-                id: 5,
-                studentId: '63070005',
-                title: 'นาย',
-                firstName: 'สมชาย',
-                lastName: 'ข้อมูล',
-                fullName: 'นาย สมชาย ข้อมูล',
-                major: 'IT',
-                majorLabel: 'เทคโนโลยีสารสนเทศ (IT)',
-                year: 4,
-                yearLabel: 'ชั้นปีที่ 4',
-                gpa: 3.35,
-                status: 'active',
-                statusLabel: 'กำลังศึกษา',
-                email: 'somchai.d@student.kmutnb.ac.th',
-                phone: '085-678-9012',
-                address: '654 ถนนลาดพร้าว กรุงเทพมหานคร 10230',
-                birthDate: '2002-07-18',
-                admissionYear: 2563,
-                notes: 'สนใจด้านการจัดการฐานข้อมูล',
-                projectId: 3,
-                projectTitle: 'ระบบวิเคราะห์ข้อมูลการขายด้วย Machine Learning',
-                advisorName: 'ผศ.ดร.บีสุดา ดาวเรือง',
-                projectStatus: 'proposed',
-                createdAt: '2024-08-30'
-            },
-            {
-                id: 6,
-                studentId: '63070006',
-                title: 'นางสาว',
-                firstName: 'วิชุดา',
-                lastName: 'AI',
-                fullName: 'นางสาว วิชุดา AI',
-                major: 'IT',
-                majorLabel: 'เทคโนโลยีสารสนเทศ (IT)',
-                year: 4,
-                yearLabel: 'ชั้นปีที่ 4',
-                gpa: 3.55,
-                status: 'active',
-                statusLabel: 'กำลังศึกษา',
-                email: 'wichuda.ai@student.kmutnb.ac.th',
-                phone: '086-789-0123',
-                address: '987 ถนนบางนา กรุงเทพมหานคร 10260',
-                birthDate: '2002-12-03',
-                admissionYear: 2563,
-                notes: 'มีความเชี่ยวชาญด้าน Artificial Intelligence',
-                projectId: 3,
-                projectTitle: 'ระบบวิเคราะห์ข้อมูลการขายด้วย Machine Learning',
-                advisorName: 'ผศ.ดร.นิติการ นาคเจือทอง',
-                projectStatus: 'proposed',
-                createdAt: '2024-08-30'
-            },
-            {
-                id: 7,
-                studentId: '63070007',
-                title: 'นาย',
-                firstName: 'อัจฉริยะ',
-                lastName: 'โค้ด',
-                fullName: 'นาย อัจฉริยะ โค้ด',
-                major: 'IT',
-                majorLabel: 'เทคโนโลยีสารสนเทศ (IT)',
-                year: 3,
-                yearLabel: 'ชั้นปีที่ 3',
-                gpa: 3.75,
-                status: 'active',
-                statusLabel: 'กำลังศึกษา',
-                email: 'atchariya.c@student.kmutnb.ac.th',
-                phone: '087-890-1234',
-                address: '147 ถนนสุขุมวิท กรุงเทพมหานคร 10110',
-                birthDate: '2003-01-20',
-                admissionYear: 2564,
-                notes: 'นักศึกษาที่มีความสามารถพิเศษด้านการเขียนโปรแกรม',
-                projectId: null,
-                projectTitle: null,
-                advisorName: null,
-                projectStatus: 'no_project',
-                createdAt: '2024-09-01'
-            },
-            {
-                id: 8,
-                studentId: '63070008',
-                title: 'นางสาว',
-                firstName: 'วิภา',
-                lastName: 'เว็บ',
-                fullName: 'นางสาว วิภา เว็บ',
-                major: 'ITI',
-                majorLabel: 'เทคโนโลยีสารสนเทศและนวัตกรรม (ITI)',
+                firstName: 'ปุญญพัฒน์ตนัย',
+                lastName: 'มั่นคง',
+                fullName: 'นาย ปุญญพัฒน์ตนัย มั่นคง',
+                major: 'INE',
+                majorLabel: 'วิศวสารสนเทศและเครือข่าย (INE)',
                 year: 4,
                 yearLabel: 'ชั้นปีที่ 4',
                 gpa: 3.25,
-                status: 'graduated',
-                statusLabel: 'จบการศึกษา',
-                email: 'wipa.w@student.kmutnb.ac.th',
-                phone: '088-901-2345',
-                address: '258 ถนนพหลโยธิน กรุงเทพมหานคร 10400',
-                birthDate: '2001-09-12',
-                admissionYear: 2562,
-                notes: 'จบการศึกษาแล้ว มีความเชี่ยวชาญด้าน Web Development',
-                projectId: 4,
-                projectTitle: 'ระบบจัดการร้านค้าออนไลน์',
-                advisorName: 'อ.ดร.วัชรชัย คงศิริวัฒนา',
-                projectStatus: 'completed',
-                createdAt: '2024-06-15'
-            }
+                status: 'active',
+                statusLabel: 'กำลังศึกษา',
+                email: 'thanakarn.d@student.kmutnb.ac.th',
+                phone: '081-234-5678',
+                address: '123 ถนนสุขุมวิท กรุงเทพมหานคร 10110',
+                birthDate: '2002-05-15',
+                admissionYear: 2563,
+                notes: 'นักศึกษาที่มีความสนใจด้าน AI และ Machine Learning',
+                projectId: 1,
+                projectTitle: 'ระบบจัดการคลังสินค้าอัจฉริยะด้วย IoT และ AI',
+                advisorName: 'รศ.ดร.อนิราช มิ่งขวัญ',
+                projectStatus: 'in_progress',
+                createdAt: '2024-01-15'
+            },
         ];
     }
 
@@ -308,7 +152,7 @@ class StudentManager {
         
         return `
             <tr>
-                <td>
+                <td class="d-none d-lg-table-cell">
                     <div class="fw-medium">${student.studentId}</div>
                 </td>
                 <td>
@@ -316,40 +160,41 @@ class StudentManager {
                         <div class="student-avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
                             ${student.firstName.charAt(0)}
                         </div>
-                        <div>
+                        <div class="flex-grow-1">
                             <div class="fw-medium">${student.fullName}</div>
+                            <small class="text-muted d-block d-lg-none">${student.studentId}</small>
                             <small class="text-muted">${student.email}</small>
                         </div>
                     </div>
                 </td>
-                <td>
+                <td class="d-none d-md-table-cell">
                     <span class="badge bg-info">${student.majorLabel}</span>
                 </td>
-                <td>
+                <td class="d-none d-md-table-cell">
                     <span class="badge bg-secondary">${student.yearLabel}</span>
                 </td>
                 <td>
                     <span class="badge ${statusConfig.badgeClass}">${statusConfig.label}</span>
                 </td>
-                <td>
+                <td class="d-none d-lg-table-cell">
                     ${student.projectTitle ? `
                         <div>
-                            <div class="fw-medium small">${student.projectTitle}</div>
+                            <div class="fw-medium small text-break">${student.projectTitle}</div>
                             <span class="badge ${projectStatusConfig.badgeClass}">${projectStatusConfig.label}</span>
                         </div>
                     ` : `
                         <span class="text-muted">ไม่มีโครงงาน</span>
                     `}
                 </td>
-                <td>
+                <td class="d-none d-xl-table-cell">
                     ${student.advisorName ? `
-                        <div class="small">${student.advisorName}</div>
+                        <div class="small text-break">${student.advisorName}</div>
                     ` : `
                         <span class="text-muted">-</span>
                     `}
                 </td>
                 <td>
-                    <div class="d-flex gap-1">
+                    <div class="d-flex gap-1 flex-wrap">
                         <button class="btn btn-outline-primary btn-sm" onclick="studentManager.viewStudent(${student.id})" title="ดูรายละเอียด">
                             <i class="fa-solid fa-eye"></i>
                         </button>
@@ -416,36 +261,36 @@ class StudentManager {
         
         return `
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-lg-16 col-md-7 col-12">
                     <div class="card mb-3">
                         <div class="card-header">
                             <h6 class="mb-0">ข้อมูลส่วนตัว</h6>
                         </div>
                         <div class="card-body">
                             <div class="row g-3">
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>รหัสนักศึกษา:</strong> ${student.studentId}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>ชื่อ-นามสกุล:</strong> ${student.fullName}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>สาขา:</strong> ${student.majorLabel}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>ชั้นปี:</strong> ${student.yearLabel}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>เกรดเฉลี่ย:</strong> ${student.gpa || 'ไม่ระบุ'}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>สถานะ:</strong> 
                                     <span class="badge ${statusConfig.badgeClass}">${statusConfig.label}</span>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>วันเกิด:</strong> ${student.birthDate ? new Date(student.birthDate).toLocaleDateString('th-TH') : 'ไม่ระบุ'}
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>ปีที่เข้าศึกษา:</strong> ${student.admissionYear || 'ไม่ระบุ'}
                                 </div>
                             </div>
@@ -458,14 +303,14 @@ class StudentManager {
                         </div>
                         <div class="card-body">
                             <div class="row g-3">
-                                <div class="col-md-6">
-                                    <strong>อีเมล:</strong> ${student.email}
+                                <div class="col-md-6 col-12">
+                                    <strong>อีเมล:</strong> <span class="text-break">${student.email}</span>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 col-12">
                                     <strong>เบอร์โทรศัพท์:</strong> ${student.phone || 'ไม่ระบุ'}
                                 </div>
                                 <div class="col-12">
-                                    <strong>ที่อยู่:</strong> ${student.address || 'ไม่ระบุ'}
+                                    <strong>ที่อยู่:</strong> <span class="text-break">${student.address || 'ไม่ระบุ'}</span>
                                 </div>
                             </div>
                         </div>
@@ -479,12 +324,12 @@ class StudentManager {
                             <div class="card-body">
                                 <div class="row g-3">
                                     <div class="col-12">
-                                        <strong>ชื่อโครงงาน:</strong> ${student.projectTitle}
+                                        <strong>ชื่อโครงงาน:</strong> <span class="text-break">${student.projectTitle}</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 col-12">
                                         <strong>อาจารย์ที่ปรึกษา:</strong> ${student.advisorName}
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 col-12">
                                         <strong>สถานะโครงงาน:</strong> 
                                         <span class="badge ${projectStatusConfig.badgeClass}">${projectStatusConfig.label}</span>
                                     </div>
@@ -499,13 +344,13 @@ class StudentManager {
                                 <h6 class="mb-0">หมายเหตุ</h6>
                             </div>
                             <div class="card-body">
-                                <p class="mb-0">${student.notes}</p>
+                                <p class="mb-0 text-break">${student.notes}</p>
                             </div>
                         </div>
                     ` : ''}
                 </div>
                 
-                <div class="col-md-4">
+                <div class="col-lg-4 col-md-5 col-12 mt-md-0 mt-3">
                     <div class="card">
                         <div class="card-header">
                             <h6 class="mb-0">การดำเนินการ</h6>

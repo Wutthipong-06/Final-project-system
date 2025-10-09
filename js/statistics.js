@@ -18,19 +18,13 @@ class StatisticsManager {
             projects: [
                 { id: 1, type: 'special', status: 'in_progress', major: 'IT', students: 2, duration: 120, advisor: 'advisor1', year: '2567' },
                 { id: 2, type: 'coop', status: 'approved', major: 'ITI', students: 1, duration: 90, advisor: 'advisor2', year: '2567' },
-                { id: 3, type: 'special', status: 'proposed', major: 'IT', students: 3, duration: 0, advisor: 'advisor3', year: '2567' },
+                { id: 3, type: 'special', status: 'proposed', major: 'INE', students: 3, duration: 0, advisor: 'advisor3', year: '2567' },
                 { id: 4, type: 'special', status: 'completed', major: 'ITI', students: 1, duration: 150, advisor: 'advisor2', year: '2566' },
-                { id: 5, type: 'coop', status: 'completed', major: 'IT', students: 2, duration: 100, advisor: 'advisor1', year: '2566' }
+                { id: 5, type: 'coop', status: 'completed', major: 'INE', students: 2, duration: 100, advisor: 'advisor1', year: '2566' }
             ],
             students: [
                 { id: 1, major: 'IT', year: 4, status: 'active' },
                 { id: 2, major: 'IT', year: 4, status: 'active' },
-                { id: 3, major: 'ITI', year: 4, status: 'active' },
-                { id: 4, major: 'IT', year: 4, status: 'active' },
-                { id: 5, major: 'IT', year: 4, status: 'active' },
-                { id: 6, major: 'IT', year: 4, status: 'active' },
-                { id: 7, major: 'IT', year: 3, status: 'active' },
-                { id: 8, major: 'ITI', year: 4, status: 'graduated' }
             ],
             advisors: [
                 { id: 1, position: 'assistant_professor', projects: 2 },
